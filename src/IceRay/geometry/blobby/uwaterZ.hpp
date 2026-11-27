@@ -43,7 +43,7 @@
 
            public:
              T_scalar    const& F_level()const{ return M2_level; }
-             bool               F_level( T_scalar const& P_level ){ M2_level = P_level; return bool( true ); }
+             bool               F_level( T_scalar const& P_level );
            private:
              T_scalar M2_level;
 

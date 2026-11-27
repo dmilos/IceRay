@@ -23,18 +23,22 @@ else:
 
 
 I_picture ={}
-I_picture[ 'width']  = int( 2560 )
-I_picture['height']  = int( 1440 )
+I_picture[ 'width']  = int( 2560 / 5 )
+I_picture['height']  = int( 1440 / 5 )
 I_picture['aspect']  = I_picture['width'] / I_picture['height']
 I_picture['watermark'] = ""
 I_picture['overwrite'] = True
 
 
-I_begin = 120
+I_begin = 0
 if( 1 < len( sys.argv ) ):
     I_begin = int( sys.argv[1] )
     #I_picture[ 'width'] = int( sys.argv[1] )
     #I_picture['height'] = int( I_picture['width'] / I_picture['aspect'] )
+
+I_step = 361
+if( 2 < len( sys.argv ) ):
+    I_step = int( sys.argv[2] )
 
 try:
     os.mkdir( "_out" )
@@ -54,10 +58,11 @@ I_picture['window']['A']['y'] = 0
 I_picture['window']['B'] = {}
 I_picture['window']['B']['x'] = I_picture['width']
 I_picture['window']['B']['y'] = I_picture['height']
+I_picture['overwrite'] = True
 
 I_scene = {}
 I_scene['room']       = 'C-close'
-I_scene['camera']     =  'F-persp'
+I_scene['camera']     = 'F-persp'
 I_scene['geometry']   = 'vacuum'
 I_scene['medium']     = 'trans'
 I_scene['pigment']    = 'I-ALP'
@@ -92,6 +97,10 @@ I_config['light']   = {}
 I_config['light']['sample']   = 1
 I_config['decoration']   = {}
 I_config['geometry']   = {}
+I_config['composer'] = {}
+I_config['composer']['hot'] = {}
+I_config['composer']['hot']['x'] = 256
+I_config['composer']['hot']['y'] = 192
 
 
 #I_picture['watermark']             = 'cos(x)*cos(y)*cos(z)'
@@ -147,19 +156,13 @@ I_config['camera']['width']   = 1
 
 
 geometry_list = [
-     'S-torus',
-     'L-Bpair',
-     'E-implicit'
-  ]
+     #'TODO-expression',
+   ]
 
-I_config['composer'] = {}
-I_config['composer']['hot'] = {}
-I_config['composer']['hot']['x'] = 1280
-I_config['composer']['hot']['y'] = 145
-
-for index in range( I_begin, 360, 361 ):
+for index in range( I_begin, 360, I_step ):
     I_config['camera']['eye'] = library_path.looker( index/360.0 )
     I_picture['index'] = index
+    I_picture['prefix'] = "%04i"%(index)
     for item in geometry_list :
         I_picture['watermark'] = item
         I_scene['geometry']= item

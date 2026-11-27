@@ -30,6 +30,7 @@ list = {
       'P-expression'       : IceRayPy.utility.material.operation.Expression,
 
       'I-ALP'           : IceRayPy.utility.material.illumination.Alp,       # OK OK
+      'I-Lambert'       : IceRayPy.utility.material.illumination.Lambert,   #OK OK  TODO align with ALP
       'I-ambient'       : IceRayPy.utility.material.illumination.Ambient,   # OK OK TODO align with ALP
       'I-AsDiffuse'     : IceRayPy.utility.material.illumination.AsDiffuse, # OK OK TODO align with ALP
       'I-diffusive'     : IceRayPy.utility.material.illumination.Diffusive, # OK OK TODO align with ALP
@@ -45,7 +46,6 @@ list = {
       'I-gaussian'      : IceRayPy.utility.material.illumination.Gaussian,  # OK OK TODO problem on terminator
       'I-HsLambert'     : IceRayPy.utility.material.illumination.HsLambert, # OK OK TODO align with Alp
       'I-HsPhong'       : IceRayPy.utility.material.illumination.HsPhong,   # OK OK TODO align with Alp
-      'I-Lambert'       : IceRayPy.utility.material.illumination.Lambert,   #OK OK  TODO align with ALP
       'I-ONf29'         : IceRayPy.utility.material.illumination.ON_f29,       # TODO in progress
       'I-ONf30'         : IceRayPy.utility.material.illumination.ON_f30,        # TODO in progress
       'I-ONYFP'         : IceRayPy.utility.material.illumination.ON_Fujii_Proposed,     # OK OK TODO align with Alp

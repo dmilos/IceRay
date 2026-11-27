@@ -39,7 +39,7 @@ bool GC_box::F_load( T_box const& P_box )
 
 bool    GC_box::F_load( T_coord const& P_lo, T_coord const& P_hi )
  {
-    F1_box( T_box{  P_lo, P_hi } );
+  F1_box( T_box{  P_lo, P_hi } );
   return true;
  }
 
@@ -110,7 +110,7 @@ GC_box::T_location GC_box::Fv_inside
 
 GC_box::T_scalar   GC_box::Fv_distance( T_coord const& P_point )const
  {
-  return -1;  //< ! TODO ::math::geometry::interval::distance( point, F_box() )
+  return ::math::geometry::interval::distance( F_box(), P_point );
  }
 
 void

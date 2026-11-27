@@ -43,9 +43,21 @@
 
            public:
              T_scalar    const& F_radius()const{ return M2_radius; }
-             bool               F_radius( T_scalar const& P_radius ){ M2_radius = P_radius; return bool( true ); }
+             bool               F_radius( T_scalar const& P_radius );
            private:
              T_scalar M2_radius;
+
+          public:
+            T_scalar    const& F_bottom()const { return M2_bottom; }
+            bool               F_bottom( T_scalar const& P_bottom );
+          private:
+            T_scalar M2_bottom;
+
+          public:
+            T_scalar    const& F_top()const { return M2_top; }
+            bool               F_top( T_scalar const& P_top );
+          private:
+            T_scalar M2_top;
 
            private:
              T_scalar M2_c1;

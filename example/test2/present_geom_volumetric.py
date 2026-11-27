@@ -32,6 +32,9 @@ if( 1 < len( sys.argv ) ):
     I_begin = int( sys.argv[1] )
     #I_picture[ 'width'] = int( sys.argv[1] )
     #I_picture['height'] = int( I_picture['width'] / I_picture['aspect'] )
+I_step = 240
+if( 2 < len( sys.argv ) ):
+    I_step = int( sys.argv[2] )
 
 try:
     os.mkdir( "_out" )
@@ -124,14 +127,14 @@ print( "Magic number:" + str( c*p*g) )
 #I_config['camera']['vfov']   = math.radians( 90 )
 
 geometry_list = [
-      #'V-vacuum',
-      #'V-Mist',
+      'V-vacuum',
+      'V-Mist',
       'V-Smoke',
-      #'F-box'  ,
+      'F-box'  ,
 
  ]
 
-for index in range( I_begin, 360, 1 ):
+for index in range( I_begin, 360, I_step ):
     I_config['camera'][ 'eye'] = library_path.looker( index/360.0 )
     I_picture['prefix'] = "%04i"%(index)
     I_picture['index'] = index

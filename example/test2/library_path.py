@@ -109,10 +109,31 @@ def looker( P_time, P_config = None ):
 
     return Coord3D(x,y,height)
 
+def elevator( P_time, P_config = None ):
+
+    x = +0
+    y = -3.0
+    z = -1.0 + P_time*( 3.0 - (-1.0) )
+
+    return Coord3D(x,y,z)
+
+def halo( P_time, P_config = None ):
+    I_radius = 2
+    I_level  = 2
+
+    x =  I_radius * math.cos( P_time * 2* math.pi )
+    y =  I_radius * math.sin( P_time * 2* math.pi )
+    z = I_level
+
+    return Coord3D(x,y,z)
+
+
 list= {
         'default' : default,
         'debug'   : debug,
         'circle'  : circle,
         'looker'  : looker,
-        'presentation'  : presentation
+        'presentation'  : presentation,
+        'elevator'  : elevator,
+        'halo'      : halo
     }

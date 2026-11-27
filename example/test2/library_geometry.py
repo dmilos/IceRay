@@ -87,5 +87,13 @@ list = {
      'E-implicit'    : IceRayPy.library.geometry.Implicit,
 
      'library-1m'    : IceRayPy.library.geometry.OneM,
-     'L-Bpair'       : IceRayPy.library.geometry.blobby.Pair
+     'L-B-solo-f'    : IceRayPy.library.geometry.blobby.SoloF,
+     'L-B-solo-u'    : IceRayPy.library.geometry.blobby.SoloU,
+     'L-B-pair'      : IceRayPy.library.geometry.blobby.Pair,
+     'L-B-triangle'  : IceRayPy.library.geometry.blobby.Triangle,
+     'L-B-tetra'     : IceRayPy.library.geometry.blobby.Tetra,
+     'L-B-cube'      : IceRayPy.library.geometry.blobby.Cube,
+     'L-B-hex'       : IceRayPy.library.geometry.blobby.Hexa,
+     'L-B-cylinder'  : IceRayPy.library.geometry.blobby.CylinderSphere,
+     'L-B-T-A-us'    : IceRayPy.library.geometry.blobby.AffineUSphere
      }

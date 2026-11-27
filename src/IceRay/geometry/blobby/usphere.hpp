@@ -43,7 +43,7 @@
 
            public:
              T_scalar    const& F_core()const{ return M2_core; }
-             bool               F_core( T_scalar const& P_core ){ M2_core = P_core; return bool( true ); }
+             bool               F_core( T_scalar const& P_core );
            private:
              T_scalar M2_core;
 

@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>248507d3-6412-422f-9e84-07e3a6112c4a</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>..\..\..\example\test2\present_pattern.py</StartupFile>
+    <StartupFile>..\..\..\example\test2\present_geom_blobby.py</StartupFile>
     <SearchPath>..\..\..\example\test2</SearchPath>
     <WorkingDirectory>../../../example/test2</WorkingDirectory>
     <OutputPath>.</OutputPath>
@@ -15,6 +15,7 @@
     <IsWindowsApplication>False</IsWindowsApplication>
     <Environment>
     </Environment>
+    <CommandLineArguments>0</CommandLineArguments>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
@@ -41,6 +42,8 @@
     <Compile Include="../../../example/test2/present_volumetric.py" />
     <Compile Include="../../../example/test2/present_geom_transform.py" />
     <Compile Include="../../../example/test2/present_geom_transform_anim.py" />
+    <Compile Include="../../../example/test2/present_geom_misc.py" />
+    <Compile Include="../../../example/test2/present_geom_blobby.py" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in

@@ -41,6 +41,7 @@ bool GC_system::Fv_intersect
   static T_scalar Is_epsilon_quartic      = 1e-10;
   static T_scalar Is_epsilon_lambda       = 1e-5; // 9.018249101e-06
   static T_scalar Is_epsilon_coefficient  = 1e-8;
+  static T_scalar Is_infinity = 1e+8;
 
   C_intersect &I_state_this    = P_state.F_content<C_intersect>();
   T_state      I_state_element;  P_state.F_tail<C_intersect>( I_state_element );
@@ -69,14 +70,13 @@ bool GC_system::Fv_intersect
     T_coefficient::Fs_accumulate( I_state_this.M_coefficient, I_coefficient );
    }
 
-  T_scalar I_lambda = P_lambda;
-  T_scalar I_rest = P_lambda;
+  T_scalar I_lambda = Is_infinity;
   T_scalar I_pass = 0;
-  T_scalar I_root[4];
   T_rtss::T_fragment I_fragment;
   T_ray I_ray( P_ray );
-  std::array<T_scalar,5> I_optimal;
 
+  T_scalar I_root[4];
+  std::array<T_scalar,5> I_optimal;
   while( true == M2_rtss->Fv_intersect( I_lambda, I_state_rtss, I_ray ) )
    {
     ::math::polynomial::optimize<T_scalar,5>( I_optimal, I_state_this.M_coefficient, 1e-5 );
@@ -87,30 +87,36 @@ bool GC_system::Fv_intersect
      {
       T_scalar I_zero = ::math::polynomial::evaluate( I_root[I_index], I_optimal );
 
-      if( I_root[I_index] - I_pass < Is_epsilon_lambda )
+      T_scalar const& I_current = I_root[I_index]- I_pass;
+
+      if( I_current < Is_epsilon_lambda )
        {
         continue;
        }
 
-      if(  I_lambda < I_root[I_index] - I_pass )
+      if( I_lambda < I_current )
        {
         continue;
        }
 
-      I_lambda = I_root[I_index] - I_pass;
+      I_lambda = I_current;
       I_state_this.M_hit = true;
      }
 
     if( true == I_state_this.M_hit )
      {
-      P_lambda = I_pass + I_lambda;
-      return I_state_this.M_hit = true;
+      auto I_L = I_pass + I_lambda;
+      if( I_L < P_lambda )
+       {
+        P_lambda = I_L;
+        return I_state_this.M_hit = true;
+       }
+      return I_state_this.M_hit = false;
      }
 
     ::math::linear::vector::combine( I_ray.M_origin, I_ray.M_origin, I_lambda, I_ray.M_direction );
-    I_rest -= I_lambda;
     I_pass += I_lambda;
-    I_lambda = I_rest;
+    I_lambda = Is_infinity;
 
     if( true == M2_rtss->Fv_fragment( I_fragment, I_state_rtss ) )
      {

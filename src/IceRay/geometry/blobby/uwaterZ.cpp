@@ -21,20 +21,7 @@ GC_uwaterZ ::GC_uwaterZ (  )
 GC_uwaterZ ::GC_uwaterZ ( T_scalar const& P_level )
  : M2_level( P_level )
  {
-  static T_scalar Is_epsilon = 1e-12;// T_scalar( std::numeric_limits<T_scalar>::epsilon() );
-
-  T_scalar I_f = M2_level * M2_level - 1;
-  I_f *= I_f;
-
-  if( ( -Is_epsilon < I_f ) && ( I_f < Is_epsilon ) )
-   {
-    M2_level = 1 * 0.999;
-    I_f = M2_level * M2_level - 1 * 1;
-    I_f *= I_f;
-   }
-
-  M2_c1 = 1.0 / I_f;
-
+  F_level( P_level );
   T_coord I_lo; ::math::linear::vector::fill( I_lo, -1 );  I_lo[2] = 0;
   T_coord I_hi; ::math::linear::vector::fill( I_hi, +1 );
   F1_box( T_box{ I_lo, I_hi } );
@@ -199,7 +186,7 @@ bool GC_uwaterZ ::Fv_coefficient
  }
 
 // f(x) = (x^2 - inf^2)^2 / ( rad^2 - inf^2 )^2
-GC_uwaterZ ::T_scalar GC_uwaterZ ::Fv_intensity( T_coord const& P_point )const
+GC_uwaterZ::T_scalar GC_uwaterZ ::Fv_intensity( T_coord const& P_point )const
  {
   T_coord I_point( P_point );
   I_point[0] = 0;
@@ -211,4 +198,24 @@ GC_uwaterZ ::T_scalar GC_uwaterZ ::Fv_intensity( T_coord const& P_point )const
   I_intensity /= M2_c1;
 
   return I_intensity;
+ }
+
+bool    GC_uwaterZ::F_level( T_scalar const& P_level )
+ {
+  M2_level = P_level;
+  static T_scalar Is_epsilon = 1e-12;// T_scalar( std::numeric_limits<T_scalar>::epsilon() );
+
+  T_scalar I_f = M2_level * M2_level - 1;
+  I_f *= I_f;
+
+  if( ( -Is_epsilon < I_f ) && ( I_f < Is_epsilon ) )
+   {
+    M2_level = 1 * 0.999;
+    I_f = M2_level * M2_level - 1 * 1;
+    I_f *= I_f;
+   }
+
+  M2_c1 = 1.0 / I_f;
+
+  return bool( true );
  }

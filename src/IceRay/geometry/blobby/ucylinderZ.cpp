@@ -21,22 +21,11 @@ GC_ucylinderZ::GC_ucylinderZ(  )
 /* (x^2 - inf^2)^2 / ( rad^2 - inf^2 )^2 = c1 * ( x^2 - c0 )^2  == 1 */
 GC_ucylinderZ::GC_ucylinderZ( T_scalar const& P_radius )
  : M2_radius( P_radius )
+ , M2_bottom ( -1 )
+ , M2_top( +1 )
  , M2_c1( 1 )
  {
-  static T_scalar Is_epsilon = 1e-10;// T_scalar( std::numeric_limits<T_scalar>::epsilon() );
-
-  T_scalar I_f = M2_radius * M2_radius - 1;
-  I_f *= I_f;
-
-  if( ( -Is_epsilon < I_f ) && ( I_f < Is_epsilon ) )
-   {
-    M2_radius = 1 * 0.999;
-    I_f = M2_radius * M2_radius - 1 * 1;
-    I_f *= I_f;
-   }
-
-  M2_c1 = 1.0 / I_f;
-
+  F_radius( P_radius );
   T_coord I_lo; ::math::linear::vector::fill( I_lo, -1 ); I_lo[2] = 0;
   T_coord I_hi; ::math::linear::vector::fill( I_hi, +1 );
   F1_box( T_box{ I_lo, I_hi } );
@@ -105,16 +94,15 @@ bool GC_ucylinderZ::Fv_intersect
 
   if( Is_epsilon < P_ray.M_direction[2] )
    {
-    I_min = -( P_ray.M_origin[2]  )/P_ray.M_direction[2];
-    I_max = -( P_ray.M_origin[2]-1 )/P_ray.M_direction[2];
+    I_min = -( P_ray.M_origin[2] - M2_bottom )/P_ray.M_direction[2];
+    I_max = -( P_ray.M_origin[2] - M2_top    )/P_ray.M_direction[2];
    }
-
-  if( P_ray.M_direction[2] < - Is_epsilon )
-   {
-    I_min = -( P_ray.M_origin[2]-1)/P_ray.M_direction[2];
-    I_max = -( P_ray.M_origin[2]  )/P_ray.M_direction[2];
-   }
-
+  else
+   if( P_ray.M_direction[2] < - Is_epsilon )
+    {
+     I_min = -( P_ray.M_origin[2] - M2_top    )/P_ray.M_direction[2];
+     I_max = -( P_ray.M_origin[2] - M2_bottom )/P_ray.M_direction[2];
+    }
 
   {
    T_scalar I_lambda1 = (- b - d ) / a;
@@ -279,3 +267,35 @@ GC_ucylinderZ::T_scalar GC_ucylinderZ::Fv_intensity( T_coord const& P_point )con
 
   return I_intensity;
  }
+
+bool  GC_ucylinderZ::F_radius( T_scalar const& P_radius )
+ {
+  M2_radius = P_radius;
+  static T_scalar Is_epsilon = 1e-10;// T_scalar( std::numeric_limits<T_scalar>::epsilon() );
+
+  T_scalar I_f = M2_radius * M2_radius - 1;
+  I_f *= I_f;
+
+  if( ( -Is_epsilon < I_f ) && ( I_f < Is_epsilon ) )
+   {
+    M2_radius = 1 * 0.999;
+    I_f = M2_radius * M2_radius - 1 * 1;
+    I_f *= I_f;
+   }
+
+  M2_c1 = 1.0 / I_f;
+
+  return bool( true );
+ }
+bool   GC_ucylinderZ::F_bottom( T_scalar const& P_bottom )
+ {
+  M2_bottom = P_bottom;
+  return true;
+ }
+ 
+bool   GC_ucylinderZ::F_top( T_scalar const& P_top )
+{
+  M2_top = P_top;
+  return true;
+}
+
