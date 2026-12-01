@@ -27,13 +27,17 @@ I_picture[ 'width']  = int( 2560*(3.0/4.0) )
 I_picture['height']  = int( 1440*(3.0/4.0) )
 I_picture['aspect']  = I_picture['width'] / I_picture['height']
 I_picture['watermark'] = ""
-I_picture['overwrite'] = True
+I_picture['overwrite'] = False
 
-I_begin = 120
+I_begin = 0
 if( 1 < len( sys.argv ) ):
     I_begin = int( sys.argv[1] )
     #I_picture[ 'width'] = int( sys.argv[1] )
     #I_picture['height'] = int( I_picture['width'] / I_picture['aspect'] )
+
+I_step = 20
+if( 2 < len( sys.argv ) ):
+    I_begin = int( sys.argv[1] )
 
 try:
     os.mkdir( "_out" )
@@ -128,39 +132,40 @@ I_config['composer']['hot'] = {}
 I_config['composer']['hot']['x'] = 1280
 I_config['composer']['hot']['y'] = 145
 
-for index in range( I_begin, 360, 20 ):
+I_scene['geometry']= 'E-implicit'
+
+for index in range( I_begin, 360, I_step ):
     I_config['camera']['eye'] = library_path.looker( index/360.0 )
     I_picture['index'] = index
-    for item in geometry_list :
-        I_scene['geometry']= item
 
-        #I_picture['watermark'] = 'torus'
-        #I_picture['prefix']='-torus'
-        #I_config['geometry']['expression']='(x*x+y*y+z*z+0.75*0.75-0.25*0.25)-2*0.75*sqrt(x*x+y*y)'
-        #I_config['geometry']['interval']=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1.00,-1.00,-1.00),IceRayPy.type.math.coord.Scalar3D(+1.0,+1.0,+1.0) )
-        #I_config['geometry'][    'box' ]=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1,-1,-1),IceRayPy.type.math.coord.Scalar3D(+1,+1,+1) )
-        #render.doIt( I_dll, I_picture, I_scene, I_inventory, I_config )
-        #
-        #I_picture['watermark'] = 'sphere'
-        #I_picture['prefix']='-sphere'
-        #I_config['geometry']['expression']='sqrt(x*x+y*y+z*z)-1'
-        #I_config['geometry']['interval']=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1.00,-1.00,-1.00),IceRayPy.type.math.coord.Scalar3D(+1.0,+1.0,+1.0) )
-        #I_config['geometry'][    'box' ]=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1,-1,-1),IceRayPy.type.math.coord.Scalar3D(+1,+1,+1) )
-        #render.doIt( I_dll, I_picture, I_scene, I_inventory, I_config )
-        #
-        #I_picture['watermark']            = 'cos(x)+cos(y)+cos(z)'
-        #I_picture['prefix']='-sin'
-        #I_config['geometry']['expression']= 'cos(x)+cos(y)+cos(z)'
-        #I_config['geometry']['interval']=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-6,-6,-6),IceRayPy.type.math.coord.Scalar3D(+6,+6,+6) )
-        #I_config['geometry'][    'box' ]=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1,-1,-1),IceRayPy.type.math.coord.Scalar3D(+1,+1,+1) )
-        #render.doIt( I_dll, I_picture, I_scene, I_inventory, I_config )
+    #I_config['geometry']['expression'] = 'sqrt(x*x+y*y+z*z)-1'
+    #I_picture['watermark'] = I_config['geometry']['expression']
+    #I_picture['prefix']='sphere'
+    #I_config['geometry']['interval']=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1.00,-1.00,-1.00),IceRayPy.type.math.coord.Scalar3D(+1.0,+1.0,+1.0) )
+    #I_config['geometry'][    'box' ]=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1,-1,-1),IceRayPy.type.math.coord.Scalar3D(+1,+1,+1) )
+    #render.doIt( I_dll, I_picture, I_scene, I_inventory, I_config )
 
-        I_picture['watermark'] = 'tower_max'
-        I_picture['prefix']='tower_max'
-        I_config['geometry']['expression']='max(max(max(x-1/y,x-1/z),max(y-1/x,y-1/z)),max(z-1/x,z-1/y))-1'
-        I_config['geometry']['interval']=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-2.5,-2.5,-2.5),IceRayPy.type.math.coord.Scalar3D(+2.5,+2.5,+2.5) )
-        I_config['geometry'][    'box' ]=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1,-1,-1),IceRayPy.type.math.coord.Scalar3D(+1,+1,+1) )
-        render.doIt( I_dll, I_picture, I_scene, I_inventory, I_config )
+    I_picture['prefix']='torus'
+    I_config['geometry']['expression']='R=0.5;r=0.5;L=(x*x+y*y+z*z+R*R-r*r);L*L-4*R*R*(x*x+y*y)'
+    I_picture['watermark'] = I_config['geometry']['expression']
+    I_config['geometry']['interval']=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1.00,-1.00,-1.00),IceRayPy.type.math.coord.Scalar3D(+1.00,+1.00,+1.00) )
+    I_config['geometry'][    'box' ]=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1.00,-1.00,-1.00),IceRayPy.type.math.coord.Scalar3D(+1.00,+1.00,+1.00) )
+    render.doIt( I_dll, I_picture, I_scene, I_inventory, I_config )
+
+    #I_picture['prefix']='ccc'
+    #I_config['geometry']['expression']= 'cos(x)+cos(y)+cos(z)'
+    #I_picture['watermark']            = I_config['geometry']['expression']
+    #I_config['geometry']['interval']=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-6,-6,-6),IceRayPy.type.math.coord.Scalar3D(+6,+6,+6) )
+    #I_config['geometry'][    'box' ]=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1,-1,-1),IceRayPy.type.math.coord.Scalar3D(+1,+1,+1) )
+    #render.doIt( I_dll, I_picture, I_scene, I_inventory, I_config )
+
+    #I_picture['prefix']='mmm'
+    #I_picture['watermark'] = 'mmm'
+    #I_config['geometry']['expression']='max(max(max(x-1/y,x-1/z),max(y-1/x,y-1/z)),max(z-1/x,z-1/y))-1'
+    #I_config['geometry']['expression']='t_xy=x-1/y;t_yx=y-1/x;t_xz=x-1/z;t_zx=z-1/x;t_yz =y-1/z;t_zy =z-1/y;f0_xy = max( t_xy, t_yx );f0_xz = max( t_xz, t_zx );f0_yz = max( t_yz, t_zy );final = max( max( f0_xy, f0_xz ), f0_yz )-1;'
+    #I_config['geometry']['interval']=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-2.5,-2.5,-2.5),IceRayPy.type.math.coord.Scalar3D(+2.5,+2.5,+2.5) )
+    #I_config['geometry'][    'box' ]=IceRayPy.type.math.interval.Scalar3D( IceRayPy.type.math.coord.Scalar3D(-1,-1,-1),IceRayPy.type.math.coord.Scalar3D(+1,+1,+1) )
+    #render.doIt( I_dll, I_picture, I_scene, I_inventory, I_config )
 
 import os
 def prepare_readme():

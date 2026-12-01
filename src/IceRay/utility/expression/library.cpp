@@ -11,6 +11,11 @@ namespace GS_DDMRM
 
 namespace
  {
+   GC_library::T_scalar  coincidence( GC_library::T_scalar const& arg1 )
+    {
+     return arg1;
+    }
+
    GC_library::T_scalar  plus( GC_library::T_scalar const& arg1, GC_library::T_scalar const& arg2 )
     {
      return arg1+arg2;
@@ -45,6 +50,7 @@ MAKE_UNARY_FUNCTION(tanges,tan)
 MAKE_UNARY_FUNCTION(arccos,acos)
 MAKE_UNARY_FUNCTION(arcsin,asin)
 MAKE_UNARY_FUNCTION(arctan,atan)
+
 MAKE_BINARY_FUNCTION(arctan2,atan2)
 MAKE_UNARY_FUNCTION( hypcos , cosh )
 MAKE_UNARY_FUNCTION( hypsin , sinh )
@@ -80,6 +86,8 @@ MAKE_BINARY_FUNCTION( lib_min, std::min )
 
 GC_library::GC_library(   )
  {
+  M2_container["coincidence"] = T_instruction( &coincidence, 0, 0 );
+
   M2_container["+"]   = T_instruction( &plus, 0, 0, 0 );
   M2_container["-"]   = T_instruction( &minus, 0, 0, 0 );
   M2_container["*"]   = T_instruction( &multiply, 0, 0, 0 );
@@ -147,6 +155,21 @@ GC_library::T_instruction const& GC_library::F_get( T_string const& P_name )cons
    }
 
   return I_iterator->second;
+ }
+
+GC_library::T_string      const& GC_library::F_get( T_instruction const& P_instruction )const
+ {
+  static T_string Is_empty;
+  for( auto const& I_instruction : M2_container )
+   {
+    if( nullptr != P_instruction.M2_scalar0 ) if( I_instruction.second.M2_scalar0 == P_instruction.M2_scalar0 ) return I_instruction.first;
+    if( nullptr != P_instruction.M2_scalar1 ) if( I_instruction.second.M2_scalar1 == P_instruction.M2_scalar1 ) return I_instruction.first;
+    if( nullptr != P_instruction.M2_scalar2 ) if( I_instruction.second.M2_scalar2 == P_instruction.M2_scalar2 ) return I_instruction.first;
+    if( nullptr != P_instruction.M2_scalar3 ) if( I_instruction.second.M2_scalar3 == P_instruction.M2_scalar3 ) return I_instruction.first;
+    if( nullptr != P_instruction.M2_scalar4 ) if( I_instruction.second.M2_scalar4 == P_instruction.M2_scalar4 ) return I_instruction.first;
+   }
+
+  return Is_empty;
  }
 
 GC_library::T_container const& GC_library::F_container()const

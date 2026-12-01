@@ -32,7 +32,7 @@ GC_mapper::T_string const& GC_mapper::F_name( T_size const& P_index )const
  {
   static T_string  Ir_return;
   auto I_iterator = M2_reverse.find( P_index );
-  if( I_iterator == M2_reverse.end())
+  if( I_iterator == M2_reverse.end() )
    {
     return Ir_return;
    }

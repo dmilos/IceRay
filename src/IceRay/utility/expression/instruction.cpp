@@ -76,11 +76,18 @@ bool GC_instruction::F_memory( T_memory & P_memory )
 
 bool GC_instruction::F_address( T_address const& P_0, T_address const& P_1, T_address const& P_2, T_address const& P_3, T_address const& P_4 )
  {
-  M2_domain[0] = P_0; 
+  M2_domain[0] = P_0;
   M2_domain[1] = P_1; 
-  M2_domain[2] = P_2; 
-  M2_domain[3] = P_3; 
+  M2_domain[2] = P_2;
+  M2_domain[3] = P_3;
   M2_domain[4] = P_4;
+
+  M_type = 4;
+
+  if( -1 == M2_domain[4] ) M_type = 3;
+  if( -1 == M2_domain[3] ) M_type = 2;
+  if( -1 == M2_domain[2] ) M_type = 1;
+  if( -1 == M2_domain[1] ) M_type = 0;
 
   return true;
  }

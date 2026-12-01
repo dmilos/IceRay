@@ -160,5 +160,6 @@ IceRay/utility/expression/mapper.cpp
 IceRay/utility/expression/program.cpp
 IceRay/utility/expression/memory.cpp
 IceRay/utility/expression/compiler.cpp
+IceRay/utility/expression/split.cpp
 IceRay/utility/expression/library.cpp
 IceRay/utility/expression/address.cpp

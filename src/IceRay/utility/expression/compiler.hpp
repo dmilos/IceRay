@@ -7,8 +7,9 @@
 #include <set>
 #include "math/math.hpp"
 
-#include "IceRay/type/basic/scalar.hpp"
+#include "IceRay/type/basic/char.hpp"
 #include "IceRay/type/basic/size.hpp"
+#include "IceRay/type/basic/scalar.hpp"
 #include "IceRay/type/basic/string.hpp"
 
 #include "./program.hpp"
@@ -31,8 +32,9 @@ namespace GS_DDMRM
         class GC_compiler
          {
           public:
-            typedef GS_DDMRM::S_IceRay::S_type::GT_scalar T_scalar;
+            typedef GS_DDMRM::S_IceRay::S_type::GT_char   T_char;
             typedef GS_DDMRM::S_IceRay::S_type::GT_size   T_size;
+            typedef GS_DDMRM::S_IceRay::S_type::GT_scalar T_scalar;
             typedef GS_DDMRM::S_IceRay::S_type::GT_string T_string;
             
             typedef GS_DDMRM::S_IceRay::S_utility::S_expression::GC_program   T_program;
@@ -61,12 +63,15 @@ namespace GS_DDMRM
             T_address F2_variable(   T_size const& P_begin, T_size const& P_end );
             T_address F2_binary( std::set<T_string> const& P_set, T_size const& P_begin, T_size const& P_end );
             T_address F2_function(   T_size const& P_begin, T_size const& P_end );
-            T_address F2_inbracket( T_size const& P_begin, T_size const& P_end );
+            T_address F2_inbracket(  T_size const& P_begin, T_size const& P_end );
+            T_address F2_assign( T_size const& P_begin, T_size const& P_end );
             T_size    F2_enclose(    T_size const& P_begin, T_size const& P_end, T_argument& P_argument );
             T_size    F2_comma(      T_size const& P_begin, T_size const& P_end, T_argument& P_argument );
+            T_size    F2_char(       T_size const& P_begin, T_size const& P_end, T_char const& P_char );
 
           private:
-            void F2_trimspace( T_size & P_begin, T_size & P_end ) const;
+            bool F2_trimspace( T_size & P_begin, T_size & P_end ) const;
+            T_size F2_skipspace( T_size P_begin, T_size const& P_end ) const;
             void F2_trimspace( T_string & P_str ) const;
             bool F2_isConstant( T_string const& P_string, T_size const& P_begin, T_size const& P_end ) const;
             bool F2_isTemp( T_size const& P_index ) const;

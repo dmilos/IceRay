@@ -1,4 +1,5 @@
 #include "./bool.hpp"
+#include "./char.hpp"
 #include "./integer.hpp"
 #include "./report.hpp"
 #include "./scalar.hpp"

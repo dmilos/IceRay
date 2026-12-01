@@ -11,23 +11,34 @@ class Torus:  #( IceRayPy.core.geometry.Generic ):
         self.m_cargo['dll'] = P_dll
 
         I_minor = 0.3
+        I_mayor = 1
+        I_center  = IceRayPy.type.math.coord.Scalar3D( 0, 0, 0 )
+        I_normal = IceRayPy.type.math.coord.Scalar3D( 0, 0, 1 )
 
-        self.m_cargo['torus']  =  IceRayPy.core.geometry.simple.Torus( self.m_cargo['dll'], I_minor )
+        if( None != P_config ):
+            if( 'center' in P_config ):
+                I_center = P_config[ 'center' ]
+            if( 'mayor' in P_config ):
+                I_mayor = P_config[ 'mayor' ]
+            if( 'minor' in P_config ):
+                I_minor = P_config[ 'minor' ]
+            if( 'normal' in P_config ):
+                I_normal = P_config[ 'normal' ]
+
+        self.m_cargo['torus']  = IceRayPy.core.geometry.simple.Torus( self.m_cargo['dll'], I_minor )
         self.m_cargo['affine'] = IceRayPy.core.geometry.transform.Affine( self.m_cargo['dll'] )
         self.m_cargo['this'] = self.m_cargo['affine'].m_cargo['this']
 
         self.m_cargo['affine'].child( self.m_cargo['torus'] )
 
-        self.m_cargo['center'] = IceRayPy.type.math.coord.Scalar3D( 0, 0, 0 )
-        self.m_cargo['mayor']  = 1
+        self.m_cargo['center'] = I_center
+        self.m_cargo['mayor']  = I_mayor
         self.m_cargo['minor-original'] = I_minor
         self.m_cargo['minor-scale'] = I_minor
 
-        self.m_cargo['normal'] = IceRayPy.type.math.coord.Scalar3D( 0, 0, 1 )
+        self.m_cargo['normal'] = I_normal
         self._recalc()
 
-        self.center( IceRayPy.type.math.coord.Scalar3D( 0, 0, I_minor - 1 ) ) #< debug
-        #self.normal( IceRayPy.type.math.coord.Scalar3D( 0.5, 0.5, 0.5 ) ) #< debug
 
     def __del__( self ):
         self.m_cargo = {}
