@@ -99,6 +99,8 @@ list = {
      'T-A-refract-Snell'             : IceRayPy.utility.material.transmission.refract.Snell,    #OK
      'T-B-refract-schlick'           : IceRayPy.utility.material.transmission.refract.Schlick,  #OK
 
+     'T-C-refract-Vacuum'                                 : IceRayPy.utility.material.transmission.refract.Vacuum,
+     'T-C-refract-Air'                                    : IceRayPy.utility.material.transmission.refract.Air,
      'T-C-refract-MgSO4_7H2O'                             : IceRayPy.utility.material.transmission.refract.MgSO4_7H2O,
      'T-D-refract-Na2B4O5__OH_4_8H2O'                     : IceRayPy.utility.material.transmission.refract.Na2B4O5__OH_4_8H2O,
      'T-E-refract-NaCaB5O6_OH_6_5H2O'                     : IceRayPy.utility.material.transmission.refract.NaCaB5O6_OH_6_5H2O,
@@ -111,6 +113,7 @@ list = {
      'T-B-refract-Be3Al2_SiO3_6'                          : IceRayPy.utility.material.transmission.refract.Be3Al2_SiO3_6,
      'T-B-refract-CaCO3'                                  : IceRayPy.utility.material.transmission.refract.CaCO3,
      'T-B-refract-H2O'                                    : IceRayPy.utility.material.transmission.refract.H2O,
+     'T-B-refract-H2O_ice'                                : IceRayPy.utility.material.transmission.refract.H2O_ice,
      'T-B-refract-LiNbO3'                                 : IceRayPy.utility.material.transmission.refract.LiNbO3,
      'T-B-refract-MgF2'                                   : IceRayPy.utility.material.transmission.refract.MgF2,
      'T-B-refract-SiO2'                                   : IceRayPy.utility.material.transmission.refract.SiO2,

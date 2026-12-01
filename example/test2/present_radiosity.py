@@ -26,23 +26,31 @@ I_picture[ 'width']  = int( 800 )
 I_picture['height']  = int( 600 )
 I_picture['aspect']  = I_picture['width'] / I_picture['height']
 I_picture['watermark'] = ""
+I_picture['folder'] = './_out'
+I_picture['extension'] = 'png'
 I_picture['overwrite'] = True
-
-if( 1 < len( sys.argv ) ):
-    I_picture[ 'width'] = int( sys.argv[1] )
-    I_picture['height'] = int( I_picture['width'] / I_picture['aspect'] )
-
 I_picture['prefix'] = ''
+I_picture['watermark'] = ""
+I_picture['time'] = 0
+I_picture['index'] = 0
+
+I_begin = 120
+if( 1 < len( sys.argv ) ):
+    I_begin = int( sys.argv[1] )
+I_step = 361
+if( 2 < len( sys.argv ) ):
+    I_step = int( sys.argv[2] )
+if( 3 < len( sys.argv ) ):
+    I_picture[  'width' ] = int( sys.argv[3] )
+    I_picture[ 'height' ] = int( I_picture[ 'width'] / I_picture['aspect'] )
+if( 4 < len( sys.argv ) ):
+    I_picture[ 'height'] = int( sys.argv[4] )
+
 try:
     os.mkdir( "_out" )
 except OSError as e:
     pass
-I_picture['folder'] = './_out'
-I_picture['extension'] = 'pnm'
 
-I_picture['index'] = 0
-I_picture['time'] = 0
-I_picture['watermark'] = ""
 
 I_picture['window'] = {}
 I_picture['window']['A'] = {}
@@ -82,13 +90,14 @@ I_inventory['light']      = library_light.list
 I_inventory['decoration'] = library_decoration.list
 
 I_config  = {}
+I_config['room']     = {}
+I_config['camera']   = {}
 I_config['pigment']  = {}
-I_config['pigment']['scale']  = 1
+I_config['light']    = {}
+I_config['pigment']['scale']  = IceRayPy.type.math.coord.Scalar3D( 11, 11, 11 )
 I_config['pigment']['red']   =  IceRayPy.type.color.RGB(2,0,0)
 I_config['pigment']['green'] =  IceRayPy.type.color.RGB(0,2,0)
 I_config['pigment']['blue']  =  IceRayPy.type.color.RGB(0,0,2)
-I_config['camera']  = {}
-I_config['room']   = {}
 I_config['room']['radiosity']={}
 I_config['room']['radiosity']['sample' ]  = 256
 I_config['room']['radiosity']['angle'  ]   = math.radians( 90 )
@@ -102,7 +111,6 @@ I_config['room']['radiosity']['jitter'] = {}
 I_config['room']['radiosity']['reflect']  = 'diffusive' # 'diffusive', 'one', 'schlick'
 
 
-I_config['light']  = {}
 I_config['light']['sample']   = 1
 I_config['decoration']   = {}
 I_config['decoration']['size']   = IceRayPy.type.math.coord.Scalar3D( 0.1, 0.1, 0.1 )
@@ -111,14 +119,12 @@ I_config['decoration']['color']  = IceRayPy.type.color.RGB( 50, 50, 50 )
 I_config['geometry']   = {}
 
 
-g = (math.sqrt(5)+1)/2
-p = 1.324717957244746025960908854
-c = 1.22074408460575947536
-I_config['camera'][ 'eye']   = IceRayPy.type.math.coord.Scalar3D( +c*p*g, +p*g , +g )
+I_config['camera'][ 'eye']   = library_path.looker( 120.0/360.0 )
 I_config['camera']['view']   = IceRayPy.type.math.coord.Scalar3D( 0, 0, 0 )
 I_config['camera']['aspect'] = I_picture['aspect']
 #I_config['camera']['hfov']   = math.radians( 90 )
 #I_config['camera']['vfov']   = math.radians( 90 )
+I_config['camera']['height']   = 1
 
 I_config['composer']={}
 I_config['composer']['ray-trace']={}

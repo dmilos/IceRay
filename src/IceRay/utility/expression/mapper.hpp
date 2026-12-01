@@ -47,13 +47,18 @@ namespace GS_DDMRM
             bool F_exists( T_size const& P_index )const;
             T_size const& F_end( )const;
 
+         public:
             T_container const& F_container()const;
-            T_reverse const& F_reverse()const;
-
-          private:
-            T_size M2_end;
+         private:
             T_container M2_container;
+
+         public:
+            T_reverse const& F_reverse()const;
+         private:
             T_reverse M2_reverse;
+
+         private:
+            T_size M2_end;
          };
 
        }

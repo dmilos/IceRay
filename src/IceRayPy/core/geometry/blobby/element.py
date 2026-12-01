@@ -69,10 +69,10 @@ class UCylinderZ:
 
     def radius( self, P_radius ):
         self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_UCylinderZ_Core( self.m_cargo['this'], Scalar( P_radius ) )
-        
+
     def bottom( self, P_core ):
         self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_UCylinderZ_Bottom( self.m_cargo['this'], Scalar( P_core ) )
-        
+
     def top( self, P_core ):
         self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_UCylinderZ_Top( self.m_cargo['this'], Scalar( P_core ) )
 
@@ -173,7 +173,7 @@ class Affine:
         I_result = IceRayPy.type.math.affine.compose3D( self.m_cargo['dll'], I_move, I_2world )
         self.toWorldSet( I_result )
         return True
- 
+
     def rotateY( self, P_angle ):
         I_2world = self.toWorldGet()
         I_move = IceRayPy.type.math.affine.rotateY( self.m_cargo['dll'], P_angle )

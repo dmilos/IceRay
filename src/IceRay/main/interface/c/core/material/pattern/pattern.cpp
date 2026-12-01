@@ -78,6 +78,25 @@ IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Brick0( )
   auto Ir_result = new GS_DDMRM::S_IceRay::S_material::S_pattern::GC_brick{};
   return cpp2c( Ir_result );
  }
+IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Brick1( IceRayC_Type_Scalar            P_mortar ) 
+ {
+  auto Ir_result = new GS_DDMRM::S_IceRay::S_material::S_pattern::GC_brick{ P_mortar };
+  return cpp2c( Ir_result );
+ }
+int IceRayC_Material_Pattern_Brick_Mortar( IceRayC_Material_Pattern_Handle P_that, IceRayC_Type_Scalar            P_mortar ) 
+ {
+  typedef GS_DDMRM::S_IceRay::S_material::S_pattern::GC_brick Tf_this;
+
+  auto I_this = dynamic_cast< Tf_this *>( c2cpp( P_that ) );
+  if( nullptr == I_this )
+   {
+    return 0;
+   }
+  I_this->F_mortar( P_mortar );
+  return 1;
+ }
+
+
 IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Checker0( )
  {
   auto Ir_result = new GS_DDMRM::S_IceRay::S_material::S_pattern::GC_checker{};
@@ -280,4 +299,3 @@ int                             IceRayC_Material_Pattern_Gradient_Clear(    IceR
   I_this->F_clear();
   return 1;
  }
- 

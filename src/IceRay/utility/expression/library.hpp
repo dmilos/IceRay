@@ -38,6 +38,7 @@ namespace GS_DDMRM
 
           public:
             T_instruction const& F_get( T_string const& P_name )const;
+            T_string      const& F_get( T_instruction const& P_instruction )const;
 
           public:
             T_container const& F_container()const;

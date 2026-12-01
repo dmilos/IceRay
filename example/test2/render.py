@@ -46,10 +46,10 @@ def doIt( P_dll, P_picture, P_scene, P_inventory, P_config, P_result=None ):
     if 'overwrite' in P_picture:
         if True == P_picture['overwrite']:
             pass
-        else:    
+        else:
             my_file = pathlib.Path( P_picture['temp']['file'] )
             if my_file.is_file():
-                print( "Image already exists. " + P_picture['temp']['file'], flush = True  )
+                print( "\033[34m Image already exists.\033[0m" + P_picture['temp']['file'], flush = True  )
                 return
 
     I_geometry['the'] = P_inventory['geometry'][ I_geometry['name'] ]( P_dll, P_config['geometry'] )
@@ -99,7 +99,7 @@ def doIt( P_dll, P_picture, P_scene, P_inventory, P_config, P_result=None ):
     if( True ): #P_config['debug']['time']
         print( '\033[94m' + "Time:" + str( delta ) + '\033[0m', flush = True )
 
-    P_picture['temp']['crop']  = IceRayPy.type.graph.Picture( P_dll )
+    P_picture['temp']['crop'] = IceRayPy.type.graph.Picture( P_dll )
 
     A = IceRayPy.type.math.coord.Size2D( P_picture['window']['A']['x'], P_picture['window']['A']['y'] )
     B = IceRayPy.type.math.coord.Size2D( P_picture['window']['B']['x'], P_picture['window']['B']['y'] )

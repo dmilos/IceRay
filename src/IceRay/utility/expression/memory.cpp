@@ -17,8 +17,12 @@ GC_memory::T_scalar const& GC_memory::F_get( T_size const& P_index )
 
 bool GC_memory::F_set(T_size const& P_index, T_scalar const& P_value )
  {
-  M2_container[ P_index] = P_value;
-  return true;
+  if( P_index < M2_container.size() )
+   {
+    M2_container[ P_index ] = P_value;
+    return true;
+   }
+  return false;
  }
 
 bool GC_memory::F_set( T_size const& P_index, T_size const& P_size, T_scalar* P_value )
@@ -42,10 +46,15 @@ bool GC_memory::F_apply( T_mapper const& P_mapper )
      {
       I_value = std::stod( I_item.first, &total );
      }
-    catch(...)
+    catch( ... )
      {
-      continue;
+      if( I_item.second < F_container().size() )
+       {
+        continue;
+       }
+      total = I_item.first.size();
      }
+
     if( total != I_item.first.size() )
      {
       continue;

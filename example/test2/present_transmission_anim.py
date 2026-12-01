@@ -95,15 +95,10 @@ I_config['composer']['manager']['pixel']['type'] = 'grid' #!< { 'center', 'grid'
 I_config['composer']['manager']['pixel']['size'] = 3
 
 
-g = 1.22074408460575947536 #(math.sqrt(5)+1)/2
-
-g = (math.sqrt(5)+1)/2  #1.6180339887498948482045868343656
-p = 1.324717957244746025960908854
-c = 1.22074408460575947536
-I_config['camera'][ 'eye']   = IceRayPy.type.math.coord.Scalar3D( +c*p*g, +p*g , +g )
+I_config['camera'][ 'eye']   = library_path.looker( 120.0/360.0 )
 I_config['camera']['view']   = IceRayPy.type.math.coord.Scalar3D( 0, 0, 0 )
 I_config['camera']['aspect'] = I_picture['aspect']
-#I_config['camera']['height']  = 1
+I_config['camera']['height']   = 1
 
 
 pigment_reflect_list =[
@@ -141,6 +136,7 @@ pigment_refract_list =[
      'T-B-refract-Be3Al2_SiO3_6'                ,
      'T-B-refract-CaCO3'                        ,
      'T-B-refract-H2O'                          ,
+     'T-B-refract-H2O_ice'                      ,
      'T-B-refract-LiNbO3'                       ,
      'T-B-refract-MgF2'                         ,
      'T-B-refract-SiO2'                         ,
@@ -178,7 +174,6 @@ for index in range( 460, 360*4, 10 ):
 
     I_picture['index'] = index
     I_picture['prefix'] = "%04i"%(index)+"_"
-    I_picture['index'] = index
     I_picture['watermark'] = I_scene['pigment']
     I_picture['watermark'] = I_picture['watermark'][12:] + "; " + str( int(I_config['pigment']['ior'] *100) /100 )+ "; "
     I_picture['watermark'] = str( I_config['room']['dimension'][0] )+ "; "

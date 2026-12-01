@@ -37,6 +37,8 @@ class Brick:
     def __del__(self):
         self.m_cargo['dll'].IceRayC_Material_Pattern_Release( self.m_cargo['this'] )
 
+    def mortar( self, P_mortar ):
+        self.m_cargo['dll'].IceRayC_Material_Pattern_Brick_Mortar( self.m_cargo['this'], ScalarType( P_mortar ) )
 
 class Checker:
     def __init__(self, P_dll ):
@@ -61,7 +63,6 @@ class Hexagon:
 
     def scale( self, P_scale ):
         self.m_cargo['dll'].IceRayC_Material_Pattern_Hexagon_Scale( self.m_cargo['this'], ScalarType( P_scale ) )
-        self.m_cargo['picture'] = P_picture
 
 class Wave:
     def __init__(self, P_dll ):

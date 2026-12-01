@@ -40,8 +40,8 @@ S_hfield::S_generator::GC_expression::T_scalar S_hfield::S_generator::GC_express
   return Fv_value( P_position[0], P_position[1] );
  }
 
- bool               S_hfield::S_generator::GC_expression::F_expression( T_string const& P_expression ) 
- { 
+bool               S_hfield::S_generator::GC_expression::F_expression( T_string const& P_expression )
+ {
   typedef GS_DDMRM::S_IceRay::S_utility::S_expression::GC_compiler  T_compiler;
   typedef GS_DDMRM::S_IceRay::S_utility::S_expression::GC_mapper    T_mapper;
   typedef GS_DDMRM::S_IceRay::S_utility::S_expression::GC_library    T_library;
@@ -53,18 +53,21 @@ S_hfield::S_generator::GC_expression::T_scalar S_hfield::S_generator::GC_express
   I_mapper.F_tie( "X", 1 ); I_mapper.F_tie( "x", 1 );  M2_x = 1;
   I_mapper.F_tie( "Y", 2 ); I_mapper.F_tie( "y", 2 );  M2_y = 2;
 
+  M2_memory.F_apply( I_mapper );
+
   T_compiler I_compiler( I_library, I_mapper );
   I_compiler.F_compile( M2_program, P_expression );
 
   if( false == I_compiler.F_result().F_valid() )
    {
+    M2_result = 0;
     return bool( false );
    }
 
   M2_memory.F_apply( I_mapper );
   M2_program.F_memory( M2_memory );
   M2_result = I_compiler.F_result().M_position;
-  M2_expression = P_expression; 
+  M2_expression = P_expression;
 
   //M2_program.F_execute();
   //M2_memory.F_get( M2_result );

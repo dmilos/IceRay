@@ -206,12 +206,14 @@ bool   GC_smoke::F_expression( T_string const& P_expression )
   I_mapper.F_tie( "X", 1 ); I_mapper.F_tie( "x", 1 );  M2_x = 1;
   I_mapper.F_tie( "Y", 2 ); I_mapper.F_tie( "y", 2 );  M2_y = 2;
   I_mapper.F_tie( "Z", 3 ); I_mapper.F_tie( "z", 3 );  M2_z = 3;
+  M2_memory.F_apply( I_mapper );
 
   T_compiler I_compiler( I_library, I_mapper );
   I_compiler.F_compile( M2_program, P_expression );
 
   if( false == I_compiler.F_result().F_valid() )
    {
+    M2_result = 0;
     return bool( false );
    }
 

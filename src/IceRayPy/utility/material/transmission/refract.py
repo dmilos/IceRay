@@ -44,7 +44,6 @@ def Fresnel(
 
     return I_surface
 
-
 def Snell(
      P_dll
     ,P_config
@@ -136,6 +135,12 @@ def Schlick(
 
     return I_surface
 
+def Vacuum         ( P_dll, P_config ): return Snell(   P_dll, P_config, IceRayPy.type.physics.ior.VACUUM, IceRayPy.type.color.RGB( 1.000, 1.000, 1.000 ) )
+def VacuumFresnel  ( P_dll, P_config ): return Fresnel( P_dll, P_config, IceRayPy.type.physics.ior.VACUUM, IceRayPy.type.color.RGB( 1.000, 1.000, 1.000 ) )
+def VacuumSnell    ( P_dll, P_config ): return Snell(   P_dll, P_config, IceRayPy.type.physics.ior.VACUUM, IceRayPy.type.color.RGB( 1.000, 1.000, 1.000 ) )
+def VacuumSchlick  ( P_dll, P_config ): return Schlick( P_dll, P_config, IceRayPy.type.physics.ior.VACUUM, IceRayPy.type.color.RGB( 1.000, 1.000, 1.000 ) )
+
+def Air            ( P_dll, P_config ): return Schlick( P_dll, P_config, IceRayPy.type.physics.ior.AIR,    IceRayPy.type.color.RGB( 0.750, 0.750, 0.750 ) )
 
 
 def Birefringence(
@@ -185,7 +190,7 @@ def Birefringence(
         I_albedo2Value = P_config['albedo2']
     if( None != P_albedo2 ):
         I_albedo2Value = P_albedo2
-        
+
     I_surface = IceRayPy.core.material.pigment.Surface( P_dll )
 
     I_surface.append( IceRayPy.core.material.instruction.constant.Color(           P_dll, IceRayPy.type.color.RGB( 0, 0, 0 ), result ) )
@@ -199,11 +204,12 @@ def Birefringence(
     I_surface.append( IceRayPy.core.material.instruction.transmission.refract.Schlick( P_dll, point, normal, I_ior2, I_albedo2, I_count2, I_leader2 ) )
 
     return I_surface
-    
+
 def BaB2O4         ( P_dll, P_config ): return Birefringence( P_dll, P_config, 1.6776, IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ), 1.5534, IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ) )
 def Be3Al2_SiO3_6  ( P_dll, P_config ): return Birefringence( P_dll, P_config, 1.602 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ), 1.557 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ) )
 def CaCO3          ( P_dll, P_config ): return Birefringence( P_dll, P_config, 1.658 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ), 1.486 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ) )
-def H2O            ( P_dll, P_config ): return Birefringence( P_dll, P_config, 1.3090, IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ), 1.3104, IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ) )
+def H2O            ( P_dll, P_config ): return Birefringence( P_dll, P_config, 1.333 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ), 1.333 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ) )
+def H2O_ice        ( P_dll, P_config ): return Birefringence( P_dll, P_config, 1.3090, IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ), 1.3090, IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ) )
 def LiNbO3         ( P_dll, P_config ): return Birefringence( P_dll, P_config, 2.272 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ), 2.187 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ) )
 def MgF2           ( P_dll, P_config ): return Birefringence( P_dll, P_config, 1.380 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ), 1.385 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ) )
 def SiO2           ( P_dll, P_config ): return Birefringence( P_dll, P_config, 1.544 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ), 1.553 , IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 ) )
@@ -267,7 +273,7 @@ def Biaxial(
         I_albedo2Value = P_config['albedo2']
     if( None != P_albedo2 ):
         I_albedo2Value = P_albedo2
-        
+
     I_ior2Value = 1.640
     if( 'ior3' in P_config ):
         I_ior3Value = P_config['ior3']
@@ -278,7 +284,7 @@ def Biaxial(
         I_albedo3Value = P_config['albedo3']
     if( None != P_albedo3 ):
         I_albedo3Value = P_albedo3
-        
+
     I_surface = IceRayPy.core.material.pigment.Surface( P_dll )
 
     I_surface.append( IceRayPy.core.material.instruction.constant.Color(           P_dll, IceRayPy.type.color.RGB( 0, 0, 0 ), result ) )

@@ -66,7 +66,7 @@ class Picture:
 
     def transfer( self, raw ):
         pointer = self.m_cargo['dll'].IceRayC_Type_Picture_Transfer( self.m_cargo['this'], raw )
-        return 
+        return
 
     def crop( self, P_target, P_A, P_B ):
         self.m_cargo['dll'].IceRayC_Type_Picture_Crop( P_target.m_cargo['this'], self.m_cargo['this'], AddressOf( P_A ), AddressOf( P_B ) )
@@ -116,7 +116,7 @@ def Print( P_image, P_position, P_string ):
      size    = P_image.size()
      buffer  =   P_image.buffer()
      I_image = PIL.Image.frombytes( 'RGB', ( size[0], size[1] ), buffer, 'raw', 'RGB', 0, 1 )
-     
+
      font_size = int( 1+size[1]*( 4 /100.0 ) );
      #font = PIL.ImageFont.truetype( "arial.ttf", size = font_size )
      if( font_size < 16 ):

@@ -9,8 +9,10 @@ using namespace GS_DDMRM::S_IceRay::S_geometry::S_blobby;
 
 struct GC_ucylinderZ::C_intersect
  {
-  enum Ee_hit{ En_undefined = 1, En_enter = 2, En_exit = 3, En_miss = 4, En_2far, En_behind };
+  enum class Ee_hit{ En_undefined = 1, En_enter = 2, En_exit = 3, En_miss = 4, En_2far, En_behind };
+  enum class Ee_side{ En_undefined = 1, En_top = 2, En_bottom = 3, En_side };
   Ee_hit M_hit;
+  Ee_side M_side, M_min, M_max;
  };
 
 GC_ucylinderZ::GC_ucylinderZ(  )
@@ -39,7 +41,10 @@ void
 GC_ucylinderZ::Fv_reset( T_state &P_intersect )const
  {
   C_intersect &I_intersect = P_intersect.F_content<C_intersect>();
-  I_intersect.M_hit = C_intersect::En_undefined;
+  I_intersect.M_hit = C_intersect::Ee_hit::En_undefined;
+  I_intersect.M_side = C_intersect::Ee_side::En_undefined;
+  I_intersect.M_min  = C_intersect::Ee_side::En_undefined;
+  I_intersect.M_max = C_intersect::Ee_side::En_undefined;
   return;
  }
 
@@ -73,7 +78,9 @@ bool GC_ucylinderZ::Fv_intersect
 
   if( ( - Is_epsilon < a ) && ( a < Is_epsilon ) )
    {
-    I_intersect.M_hit = C_intersect::En_miss;
+    I_intersect.M_hit = C_intersect::Ee_hit::En_miss;
+    I_intersect.M_min = C_intersect::Ee_side::En_undefined;
+    I_intersect.M_max = C_intersect::Ee_side::En_undefined;
     return false;
    }
 
@@ -83,7 +90,9 @@ bool GC_ucylinderZ::Fv_intersect
   T_scalar d = b * b  -  a * c;
   if( d < Is_epsilon )
    {
-    I_intersect.M_hit = C_intersect::En_miss;
+    I_intersect.M_hit = C_intersect::Ee_hit::En_miss;
+    I_intersect.M_min = C_intersect::Ee_side::En_undefined;
+    I_intersect.M_max = C_intersect::Ee_side::En_undefined;
     return false;
    }
 
@@ -96,73 +105,92 @@ bool GC_ucylinderZ::Fv_intersect
    {
     I_min = -( P_ray.M_origin[2] - M2_bottom )/P_ray.M_direction[2];
     I_max = -( P_ray.M_origin[2] - M2_top    )/P_ray.M_direction[2];
+    I_intersect.M_min = C_intersect::Ee_side::En_bottom;
+    I_intersect.M_max = C_intersect::Ee_side::En_top;
    }
   else
    if( P_ray.M_direction[2] < - Is_epsilon )
     {
      I_min = -( P_ray.M_origin[2] - M2_top    )/P_ray.M_direction[2];
      I_max = -( P_ray.M_origin[2] - M2_bottom )/P_ray.M_direction[2];
+     I_intersect.M_min = C_intersect::Ee_side::En_top;
+     I_intersect.M_max = C_intersect::Ee_side::En_bottom;
+    }
+   else
+    {
+     I_min = -Is_infinity;
+     I_max = +Is_infinity;
+     I_intersect.M_min = C_intersect::Ee_side::En_undefined;
+     I_intersect.M_max = C_intersect::Ee_side::En_undefined;
     }
 
   {
    T_scalar I_lambda1 = (- b - d ) / a;
 
-   if( I_min < I_lambda1 )
+   if( I_min < I_lambda1 )  //!< maximum from minimum
     {
      I_min = I_lambda1;
+     I_intersect.M_min = C_intersect::Ee_side::En_side;
     }
 
    T_scalar I_lambda2 = ( - b + d )/a;
-   if( I_lambda2 < I_max )
+   if( I_lambda2 < I_max ) //!< minimum from maximum
     {
      I_max = I_lambda2;
+     I_intersect.M_max = C_intersect::Ee_side::En_side;
     }
   }
 
   if( I_max < I_min )
    {
-    I_intersect.M_hit = C_intersect::En_miss;
+    I_intersect.M_hit  = C_intersect::Ee_hit::En_miss;
+    I_intersect.M_side = C_intersect::Ee_side::En_undefined;
     return false;
    }
 
   if( P_lambda < I_min )
    {
-    I_intersect.M_hit = C_intersect::En_2far;
+    I_intersect.M_hit  = C_intersect::Ee_hit::En_2far;
+    I_intersect.M_side = C_intersect::Ee_side::En_undefined;
     return false;
    }
 
   if( Is_epsilon < I_min )
    {
     P_lambda = I_min;
-    I_intersect.M_hit = C_intersect::En_enter;
+    I_intersect.M_hit = C_intersect::Ee_hit::En_enter;
+    I_intersect.M_side = I_intersect.M_min;
     return true;
    }
 
   if( P_lambda < I_max )
    {
-    I_intersect.M_hit = C_intersect::En_2far;
+    I_intersect.M_hit  = C_intersect::Ee_hit::En_2far;
+    I_intersect.M_side = C_intersect::Ee_side::En_undefined;
     return false;
    }
 
   if( Is_epsilon <  I_max )
    {
     P_lambda = I_max;
-    I_intersect.M_hit = C_intersect::En_exit;
+    I_intersect.M_hit = C_intersect::Ee_hit::En_exit;
+    I_intersect.M_side = I_intersect.M_max;
     return true;
    }
 
-  I_intersect.M_hit = C_intersect::En_behind;
+  I_intersect.M_hit  = C_intersect::Ee_hit::En_behind;
+  I_intersect.M_side = C_intersect::Ee_side::En_undefined;
   return false;
  }
 
 GC_ucylinderZ::T_location
 GC_ucylinderZ::Fv_inside( T_coord const& P_point/*, T_intersect &P_intersect*/ )const
  {
-  if( P_point[ T_coord().size() - 1 ] < 0 )
+  if( P_point[ T_coord().size() - 1 ] < F_bottom() )
    {
     return En_out;
    }
-  if( 1 < P_point[ T_coord().size() - 1 ] )
+  if( F_top() < P_point[ T_coord().size() - 1 ] )
    {
     return En_out;
    }
@@ -213,9 +241,9 @@ bool GC_ucylinderZ::Fv_coefficient
 
   switch( I_intersect.M_hit )
    {
-    case( C_intersect::En_2far      ): T_coefficient::Fs_reset( P_coefficient ); return true;
-    case( C_intersect::En_miss      ): T_coefficient::Fs_reset( P_coefficient ); return true;
-    case( C_intersect::En_behind    ): T_coefficient::Fs_reset( P_coefficient ); return true;
+    case( C_intersect::Ee_hit::En_2far      ): T_coefficient::Fs_reset( P_coefficient ); return true;
+    case( C_intersect::Ee_hit::En_miss      ): T_coefficient::Fs_reset( P_coefficient ); return true;
+    case( C_intersect::Ee_hit::En_behind    ): T_coefficient::Fs_reset( P_coefficient ); return true;
     default: ; // !< continue;
    }
 
@@ -246,9 +274,9 @@ bool GC_ucylinderZ::Fv_coefficient
   switch( I_intersect.M_hit )
    {
     default:
-    case( C_intersect::En_undefined ): break;  // !< notnig
-    case( C_intersect::En_enter     ): break;  // !< notnig
-    case( C_intersect::En_exit ) :  T_coefficient::Fs_invert( P_coefficient );  break;
+    case( C_intersect::Ee_hit::En_undefined ): break;  // !< notnig
+    case( C_intersect::Ee_hit::En_enter     ): break;  // !< notnig
+    case( C_intersect::Ee_hit::En_exit      ):  T_coefficient::Fs_invert( P_coefficient );  break;
    }
 
   return true;
@@ -292,7 +320,7 @@ bool   GC_ucylinderZ::F_bottom( T_scalar const& P_bottom )
   M2_bottom = P_bottom;
   return true;
  }
- 
+
 bool   GC_ucylinderZ::F_top( T_scalar const& P_top )
 {
   M2_top = P_top;

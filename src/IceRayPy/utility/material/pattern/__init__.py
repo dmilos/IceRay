@@ -78,7 +78,7 @@ def Brick(
      ,P_mortar = None
      ,P_brick  = None
      ,P_move   = None
-     ,P_size   = None
+     ,P_scale  = None
     ):
 
     I_mortar = IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 )
@@ -93,13 +93,13 @@ def Brick(
     if(  None != P_brick ):
         I_brick = P_brick
 
-    I_size = IceRayPy.type.math.coord.Scalar3D( 2.5, 4.5, 6.1 )
-    if( 'size' in P_config ):
-        I_size = P_config[ 'size' ]
-    if(  None != P_size ):
-        I_size = P_size
+    I_scale = IceRayPy.type.math.coord.Scalar3D( 2.5, 4.5, 6.1 )
+    if( 'scale' in P_config ):
+        I_scale = P_config[ 'scale' ]
+    if(  None != P_scale ):
+        I_scale = P_scale
 
-    I_move = IceRayPy.type.math.coord.Scalar3D( 0.35, 0.5, 0.35 )
+    I_move = IceRayPy.type.math.coord.Scalar3D( 0.0001, 0.0001, 0.0001 )
     if( 'move' in P_config ):
         I_move = P_config[ 'move' ]
     if(  None != P_move ):
@@ -132,15 +132,15 @@ def Brick(
     I_surface.append( IceRayPy.core.material.instruction.light.SpotObstruct( P_dll, I_barrier, spotEnd, spotBegin, spotEnd ) )
     I_pattern = IceRayPy.core.material.pattern.Brick( P_dll )
 
-    I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_size, tempCoord + 0 ) )
+    I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_scale, tempCoord + 0 ) )
     I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_move, tempCoord + 1 ) )
-    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Addition( P_dll, tempCoord + 2, tempCoord+1, point ) )
-    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Multiply( P_dll, tempCoord + 3, tempCoord+0, tempCoord+2 ) )
+    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Multiply( P_dll, tempCoord + 2, tempCoord+0, point ) )
+    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Addition( P_dll, tempCoord + 3, tempCoord+1, tempCoord+2 ) )
 
     I_surface.append( IceRayPy.core.material.instruction.pattern.Size( P_dll, I_pattern, switch, tempCoord + 3 ) )
 
     I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_mortar, tempColor + 0 ) )
-    I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_brick, tempColor + 1 ) )
+    I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_brick,  tempColor + 1 ) )
     I_surface.append( IceRayPy.core.material.instruction.operation.switch.Color( P_dll, tempColor + 2, switch, tempColor + 0 ) )
     I_surface.append( IceRayPy.core.material.instruction.illumination.Lambert(  P_dll, result, point, normal, spotBegin, spotEnd, tempColor + 2 ) )
 
@@ -152,6 +152,8 @@ def Checker(
      ,P_config
      ,P_black = None
      ,P_white = None
+     ,P_move   = None
+     ,P_scale   = None
     ):
 
     I_black = IceRayPy.type.color.RGB(0,0,0)
@@ -166,16 +168,30 @@ def Checker(
     if(  None != P_white ):
         I_white = P_white
 
+    I_scale = IceRayPy.type.math.coord.Scalar3D( 1.0, 1.0, 1.0 )
+    if( 'scale' in P_config ):
+        I_scale = P_config[ 'scale' ]
+    if(  None != P_scale ):
+        I_scale = P_scale
+
+    I_move = IceRayPy.type.math.coord.Scalar3D( 0.000000001, 0.000000001, 0.000000001 )
+    if( 'move' in P_config ):
+        I_move = P_config[ 'move' ]
+    if(  None != P_move ):
+        I_move = P_move
+
     result     = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
     point      = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
     normal     = IceRayPy.core.material.instruction.label.coord3d.dynamic.NORMAL
     tempColor  = IceRayPy.core.material.instruction.label.color.temp._BEGIN
+    tempCoord  = IceRayPy.core.material.instruction.label.coord3d.temp._BEGIN
     tempSize   = IceRayPy.core.material.instruction.label.size.temp._BEGIN
     spotBegin  = IceRayPy.core.material.instruction.label.size.dynamic.SpotBegin
     spotEnd    = IceRayPy.core.material.instruction.label.size.dynamic.SpotEnd
     lightThe   = IceRayPy.core.material.instruction.label.light.temp._BEGIN
 
     switch = tempSize
+
     I_light = IceRayPy.core.light.Point( P_dll, IceRayPy.core.light.Spot( IceRayPy.type.math.coord.Scalar3D( 0, 0, 5 ) ) )
     if( 'light' in P_config ):
         I_light = P_config['light']
@@ -193,7 +209,12 @@ def Checker(
     I_surface.append( IceRayPy.core.material.instruction.light.SpotObstruct( P_dll, I_barrier, spotEnd, spotBegin, spotEnd ) )
     I_pattern = IceRayPy.core.material.pattern.Checker( P_dll )
 
-    I_surface.append( IceRayPy.core.material.instruction.pattern.Size( P_dll, I_pattern, switch, point ) )
+    I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_scale, tempCoord + 0 ) )
+    I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_move, tempCoord + 1 ) )
+    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Multiply( P_dll, tempCoord + 2, tempCoord+0, point ) )
+    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Addition( P_dll, tempCoord + 3, tempCoord+1, tempCoord+2 ) )
+
+    I_surface.append( IceRayPy.core.material.instruction.pattern.Size( P_dll, I_pattern, switch, tempCoord + 3 ) )
     I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_black, tempColor + 0 ) )
     I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_white, tempColor + 1 ) )
     I_surface.append( IceRayPy.core.material.instruction.operation.switch.Color( P_dll, tempColor + 2, switch, tempColor + 0 ) )
@@ -206,9 +227,14 @@ def Hexagon(
      ,P_config
     ):
 
-    I_scale = 1;
+    I_scale = IceRayPy.type.math.coord.Scalar3D( 1,  1,  1 )
     if( 'scale' in P_config ):
         I_scale = P_config['scale']
+
+    I_move = IceRayPy.type.math.coord.Scalar3D( 0.000000001, 0.000000001, 0.000000001 )
+    if( 'move' in P_config ):
+        I_move = P_config[ 'move' ]
+
     I_red = IceRayPy.type.color.RGB(1.0,0,0);
     if( 'red' in P_config ):
         I_red = P_config['red']
@@ -219,16 +245,23 @@ def Hexagon(
     if( 'blue' in P_config ):
         I_blue = P_config['blue']
 
-    I_pattern = IceRayPy.core.material.pattern.Hexagon( P_dll, I_scale )
+    I_pattern = IceRayPy.core.material.pattern.Hexagon( P_dll, 1 )
 
     result = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
     point = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
     switch = IceRayPy.core.material.instruction.label.size.temp._BEGIN
+    tempCoord  = IceRayPy.core.material.instruction.label.coord3d.temp._BEGIN
 
     temp = IceRayPy.core.material.instruction.label.color.temp._BEGIN
 
     I_surface = IceRayPy.core.material.pigment.Surface( P_dll )
-    I_surface.append( IceRayPy.core.material.instruction.pattern.Size( P_dll, I_pattern, switch, point ) )
+
+    I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_scale, tempCoord + 0 ) )
+    I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_move, tempCoord + 1 ) )
+    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Multiply( P_dll, tempCoord + 2, tempCoord+0, point ) )
+    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Addition( P_dll, tempCoord + 3, tempCoord+1, tempCoord+2 ) )
+
+    I_surface.append( IceRayPy.core.material.instruction.pattern.Size( P_dll, I_pattern, switch, tempCoord + 3 ) )
     I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_red,   temp + 0 ) )
     I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_green, temp + 1 ) )
     I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_blue,  temp + 2 ) )

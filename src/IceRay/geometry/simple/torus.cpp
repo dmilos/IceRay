@@ -33,6 +33,7 @@ GC_torus::T_scalar GC_torus::M2s_worstFerrari;
 GC_torus::GC_torus( )
  {
   F_minor( 0.38196601125010515179541316563436 );
+  //F_minor( sqrt(2.0)- 1 );
   //M2s_worst = 0;
   M2s_descartes = 0;
   M2s_ferrari   = 0;

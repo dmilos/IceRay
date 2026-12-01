@@ -61,6 +61,8 @@
 
              T_domain const& F_domain(  )const;
 
+           public:
+            int const& F_type( ) const{ return M_type; }
            private:
              int M_type;
            private:
@@ -68,6 +70,7 @@
            private:
              T_scalar   *M2_data;
 
+           public: //!< make private 
              T_function0  M2_scalar0;
              T_function1  M2_scalar1;
              T_function2  M2_scalar2;

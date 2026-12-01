@@ -50,6 +50,15 @@
               P_result = 1; return;
              }
 
+             T_scalar const& F_mortar( T_scalar const& P_mortar )const
+              {
+               return M2_mortar;
+              }
+             bool F_mortar( T_scalar const& P_mortar )
+              {
+               M2_mortar = P_mortar;
+               return true;
+              }
            private:
              T_scalar M2_mortar;
           };

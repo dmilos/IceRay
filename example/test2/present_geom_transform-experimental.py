@@ -26,22 +26,30 @@ I_picture[ 'width']  = 1920
 I_picture['height']  = 1080
 I_picture['aspect']  = I_picture['width'] / I_picture['height']
 I_picture['watermark'] = ""
+I_picture['folder'] = './_out'
+I_picture['extension'] = 'png'
 I_picture['overwrite'] = True
 
+I_begin = 120
 if( 1 < len( sys.argv ) ):
-    I_picture[ 'width'] = int( sys.argv[1] )
-    I_picture['height'] = int( I_picture['width'] / I_picture['aspect'] )
+    I_begin = int( sys.argv[1] )
+I_step = 361
+if( 2 < len( sys.argv ) ):
+    I_step = int( sys.argv[2] )
+if( 3 < len( sys.argv ) ):
+    I_picture[  'width' ] = int( sys.argv[3] )
+    I_picture[ 'height' ] = int( I_picture[ 'width'] / I_picture['aspect'] )
+if( 4 < len( sys.argv ) ):
+    I_picture[ 'height'] = int( sys.argv[4] )
 
 try:
     os.mkdir( "_out" )
 except OSError as e:
     pass
 
-I_picture['folder'] = './_out'
-I_picture['extension'] = 'pnm'
 
 I_picture['index'] = 0
-I_picture['time'] = 0
+I_picture['time']  = 0
 
 I_picture['window'] = {}
 I_picture['window']['A'] = {}
@@ -83,6 +91,7 @@ import library_pigment
 import library_medium
 import library_geometry
 import library_decoration
+import library_path
 
 
 I_inventory= {}
@@ -103,17 +112,13 @@ I_config['light']['sample']   = 1
 I_config['decoration']   = {}
 I_config['geometry']   = {}
 
-g = 1.22074408460575947536 #(math.sqrt(5)+1)/2
-
-g = (math.sqrt(5)+1)/2  #1.6180339887498948482045868343656
-p = 1.324717957244746025960908854
-c = 1.22074408460575947536
-I_config['camera'][ 'eye']   = IceRayPy.type.math.coord.Scalar3D( +c*p*g, +p*g , +g )
+I_config['camera']['eye']    = library_path.looker( 120.0/360.0 )
 I_config['camera']['view']   = IceRayPy.type.math.coord.Scalar3D( 0, 0, 0 )
 I_config['camera']['aspect'] = I_picture['aspect']
 I_config['camera']['sample'] = 1
 #I_config['camera']['hfov']   = math.radians( 90 )
 #I_config['camera']['vfov']   = math.radians( 90 )
+I_config['camera']['height']   = 1
 
 I_config['composer'] = {}
 I_config['composer']['hot'] = {}
@@ -177,6 +182,7 @@ average_best  = 0
 global_maxD = 1000;
 
 for index in range( 1, 362880, 1 ):
+    I_picture['index'] = index
     I_config['camera'][ 'eye'] = IceRayPy.type.math.coord.Scalar3D( +c*p*g * math.cos( math.radians(90)  ), +1.5* p*g * math.sin( math.radians(90)  ),  +g )
     for item in geometry_list :
         #print( "-------------------------------------------------")

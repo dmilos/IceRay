@@ -95,5 +95,8 @@ list = {
      'L-B-cube'      : IceRayPy.library.geometry.blobby.Cube,
      'L-B-hex'       : IceRayPy.library.geometry.blobby.Hexa,
      'L-B-cylinder'  : IceRayPy.library.geometry.blobby.CylinderSphere,
-     'L-B-T-A-us'    : IceRayPy.library.geometry.blobby.AffineUSphere
-     }
+     'L-B-T-A-us'    : IceRayPy.library.geometry.blobby.AffineUSphere,
+     'L-B-T-A-two'   : IceRayPy.library.geometry.blobby.AffineTwo,
+     'L-B-T-A-cross-D'   : IceRayPy.library.geometry.blobby.CrossTwo,
+     'L-B-T-A-cross-T'   : IceRayPy.library.geometry.blobby.CrossThree
+    }

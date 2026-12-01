@@ -76,22 +76,26 @@ def Homography( P_dll,
     result = IceRayPy.core.geometry.transform.Homography( P_dll )
 
     I_child = IceRayPy.core.geometry.simple.Sphere( P_dll ) #<! default
+    I_child =  IceRayPy.core.geometry.flat.Box( P_dll, Coord3D( -1, -1, -1 ), Coord3D( +1, +1, +1 ) )
 
     sO = Coord3D( -1, -1, -1 )
-
     sX = Coord3D( +1, -1, -1 )
     sY = Coord3D( -1, +1, -1 )
     sZ = Coord3D( -1, -1, +1 )
-
     sT = Coord3D( +1, +1, +1 )
 
-    tO = Coord3D( -1, -1, -1 )
+    #tO = Coord3D( -1, -1, -1 )
+    #tX = Coord3D( +1, -1, -1 )
+    #tY = Coord3D( -1, +1, -1 )
+    #tZ = Coord3D( -1, -1, +1 )
+    #tT = Coord3D( +1, +1, +1 )
 
-    tX = Coord3D( +1, -1, -1 )
-    tY = Coord3D( -1, +1, -1 )
-    tZ = Coord3D( -1, -1, +1 )
-
-    tT = Coord3D( +1, +1, +1 )
+    tO = Coord3D( -1.0, -1.0, -1 )
+    tX = Coord3D( +1.0, -1.0, -1 )
+    tY = Coord3D( -1.0, +1.0, -1 )
+    move = 300.0/360.0
+    tZ = Coord3D( -1.0 + move, -1.0 + move, +1.0  )
+    tT = Coord3D( +1.0 - move, +1.0 - move, +1.0  )
 
     I_2world = IceRayPy.type.math.homography.construct3D( P_dll, tO, tX, tY, tZ, tT, sO, sX, sY, sZ, sT )
 

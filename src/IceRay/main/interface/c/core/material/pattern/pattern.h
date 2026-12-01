@@ -15,10 +15,13 @@ typedef IceRayC_Material_Pattern_Struct* IceRayC_Material_Pattern_Handle;
 IceRayC__EXPORT IceRayC__DECLSPEC   int  IceRayC_Material_Pattern_Release( IceRayC_Material_Pattern_Handle  P_this );
 
 IceRayC__EXPORT IceRayC__DECLSPEC  IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Brick0( );
+IceRayC__EXPORT IceRayC__DECLSPEC  IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Brick1( IceRayC_Type_Scalar            P_mortar );
+IceRayC__EXPORT IceRayC__DECLSPEC  int                             IceRayC_Material_Pattern_Brick_Mortar( IceRayC_Material_Pattern_Handle P_that, IceRayC_Type_Scalar            P_scale );
+
 IceRayC__EXPORT IceRayC__DECLSPEC  IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Checker0( );
 IceRayC__EXPORT IceRayC__DECLSPEC  IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Hexagon0( );
 IceRayC__EXPORT IceRayC__DECLSPEC  IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Hexagon1( IceRayC_Type_Scalar            P_scale );
-IceRayC__EXPORT IceRayC__DECLSPEC  int                             IceRayC_Material_Pattern_Hexagon_Scale(IceRayC_Material_Pattern_Handle P_that, IceRayC_Type_Scalar            P_scale);
+IceRayC__EXPORT IceRayC__DECLSPEC  int                             IceRayC_Material_Pattern_Hexagon_Scale( IceRayC_Material_Pattern_Handle P_that, IceRayC_Type_Scalar            P_scale);
 
 IceRayC__EXPORT IceRayC__DECLSPEC  IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Wave0( );
 IceRayC__EXPORT IceRayC__DECLSPEC  IceRayC_Material_Pattern_Handle IceRayC_Material_Pattern_Onion0( );

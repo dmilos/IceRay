@@ -8,18 +8,12 @@ def Cookie( P_dll, P_config = None ):
 
     radius = 1;
     top = 0
-    bottom = -0.5
+    bottom = -1.0
 
     cylinder = IceRayPy.utility.geometry.simple.CylinderG( P_dll )
     cylinder.top(    Coord3D( 0, 0,  top    ) )
     cylinder.bottom( Coord3D( 0, 0,  bottom ) )
     cylinder.radius( radius )
-
-    torus = IceRayPy.utility.geometry.simple.Torus( P_dll )
-    torus.minor( 0.2 )
-    torus.mayor( 0.8 )
-    torus.center( Coord3D( 0, 0, top ) )
-    torus.normal( Coord3D( 0, 0, 1 ) )
 
     discT = IceRayPy.core.geometry.flat.Plane( P_dll )
     discT.origin( Coord3D( 0, 0, top - 0.0001 ) )
@@ -33,16 +27,30 @@ def Cookie( P_dll, P_config = None ):
     discB.origin( Coord3D( 0, 0,  bottom + 0.0001 ) )
     discB.normal( Coord3D( 0, 0, -1 ) )
 
-    unionB = IceRayPy.core.geometry.complex.Intersect( P_dll )
-    unionB.left(  unionA  )
-    unionB.right( discB   )
+    bar = IceRayPy.core.geometry.complex.Intersect( P_dll )
+    bar.left(  unionA  )
+    bar.right( discB   )
+
+    torus = IceRayPy.utility.geometry.simple.Torus( P_dll )
+    torus.minor( 0.2 )
+    torus.mayor( 0.8 )
+    torus.center( Coord3D( 0, 0, top ) )
+    torus.normal( Coord3D( 0, 0, 1 ) )
 
     unionC = IceRayPy.core.geometry.complex.Intersect( P_dll )
-    unionC.left(  unionB, IceRayPy.core.geometry.complex.Intersect.OUT )
+    unionC.left(  bar,    IceRayPy.core.geometry.complex.Intersect.OUT )
     unionC.right( torus,  IceRayPy.core.geometry.complex.Intersect.OUT )
-    unionC.invert( True )
+    #unionC.invert( True )
 
-    return unionC
+    box = IceRayPy.core.geometry.flat.Box( P_dll )
+    box.lo( Coord3D(  0.00, 0.00, -0.40 ) )
+    box.hi( Coord3D( +1.00,+1.00, +0.50 ) )
+
+    unionD = IceRayPy.core.geometry.complex.Intersect( P_dll )
+    unionD.left(  unionC, IceRayPy.core.geometry.complex.Intersect.OUT )
+    unionD.right(    box, IceRayPy.core.geometry.complex.Intersect.OUT )
+
+    return unionD
 
 def IntersectGeneral( P_dll
      ,surfaceA = IceRayPy.core.geometry.complex.Intersect.IN

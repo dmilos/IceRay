@@ -43,6 +43,7 @@ bool GC_system::Fv_intersect
   static T_scalar Is_epsilon_coefficient  = 1e-8;
   static T_scalar Is_infinity = 1e+8;
 
+  // DEBUG T_coord I_point;
   C_intersect &I_state_this    = P_state.F_content<C_intersect>();
   T_state      I_state_element;  P_state.F_tail<C_intersect>( I_state_element );
   T_state      I_state_rtss;     I_state_element.F_tail( I_state_rtss, M2_compartment );
@@ -79,6 +80,10 @@ bool GC_system::Fv_intersect
   std::array<T_scalar,5> I_optimal;
   while( true == M2_rtss->Fv_intersect( I_lambda, I_state_rtss, I_ray ) )
    {
+    // DEBUG ::math::linear::vector::combine( I_point, I_ray.M_origin,            I_pass, I_ray.M_direction );
+    // DEBUG ::math::linear::vector::combine( I_point, I_ray.M_origin, I_lambda         , I_ray.M_direction );
+    // DEBUG ::math::linear::vector::combine( I_point, P_ray.M_origin, I_lambda + I_pass, I_ray.M_direction );
+
     ::math::polynomial::optimize<T_scalar,5>( I_optimal, I_state_this.M_coefficient, 1e-5 );
 
     int I_count = ::math::polynomial::quartic::solve::general( I_root, I_optimal.data(), Is_epsilon_coefficient );
@@ -101,7 +106,13 @@ bool GC_system::Fv_intersect
 
       I_lambda = I_current;
       I_state_this.M_hit = true;
-     }
+    // DEBUG ::math::linear::vector::combine( I_point, I_ray.M_origin,            I_pass, I_ray.M_direction );
+    // DEBUG ::math::linear::vector::combine( I_point, I_ray.M_origin, I_lambda         , I_ray.M_direction );
+    // DEBUG ::math::linear::vector::combine( I_point, I_ray.M_origin, I_lambda + I_pass, I_ray.M_direction );
+    // DEBUG ::math::linear::vector::combine( I_point, P_ray.M_origin,            I_pass, I_ray.M_direction );
+    // DEBUG ::math::linear::vector::combine( I_point, P_ray.M_origin, I_lambda         , I_ray.M_direction );
+    // DEBUG ::math::linear::vector::combine( I_point, P_ray.M_origin, I_lambda + I_pass, I_ray.M_direction );
+    }
 
     if( true == I_state_this.M_hit )
      {
@@ -120,7 +131,8 @@ bool GC_system::Fv_intersect
 
     if( true == M2_rtss->Fv_fragment( I_fragment, I_state_rtss ) )
      {
-      if( true == M2_element[ I_fragment.M_index ]->Fv_coefficient( I_coefficient, I_fragment.M_state, P_ray ) )
+      auto const& I_element = M2_element[ I_fragment.M_index ];
+      if( true == I_element->Fv_coefficient( I_coefficient, I_fragment.M_state, P_ray ) )
        {
         T_coefficient::Fs_accumulate( I_state_this.M_coefficient, I_coefficient );
        }

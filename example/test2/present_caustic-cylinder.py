@@ -114,17 +114,13 @@ I_config['decoration']['center'] = IceRayPy.type.math.coord.Scalar3D( 1, 1, 1 )
 I_config['decoration']['color'] = IceRayPy.type.color.RGB( 20.0, 20.0, 20.0 )
 I_config['geometry']   = {}
 
-g = 1.22074408460575947536 #(math.sqrt(5)+1)/2
-
-g = (math.sqrt(5)+1)/2
-p = 1.324717957244746025960908854
-c = 1.22074408460575947536
-I_config['camera'][ 'eye'] = IceRayPy.type.math.coord.Scalar3D( -c*p*g,+1.5* p*g ,  +g )
+I_config['camera'][ 'eye'] = library_path.looker( 120.0/360.0 )
 I_config['camera'][  'up'] = IceRayPy.type.math.coord.Scalar3D( 0, 0, 0.99999 )
 I_config['camera']['view'] = IceRayPy.type.math.coord.Scalar3D( 0, 0, 0 )
 I_config['camera']['aspect'] = I_picture['aspect']
 #I_config['camera']['hfov']   = math.radians( 90 )
 #I_config['camera']['vfov']   = math.radians( 90 )
+I_config['camera']['height']   = 1
 
 I_config['composer']={}
 I_config['composer']['ray-trace']={}
@@ -140,6 +136,7 @@ for index in (1999, 2001 ): # range(1,100,1) 1, 2, 5, 10, 20,50, 100, 200, 500, 
         for object in [ 'Q-util-cylinder' ]:  #, 'Q-sphere' 'V-vacuum', 'Q-sphere''Q-util-cylinder',
             I_scene['geometry']   = object # 'Q-util-cylinder'  #'V-vacuum' 'Q-sphere'  'S-util-torus'
             I_picture['index'] = index
+            I_picture['watermark'] = str(index)
             I_picture['prefix'] = "%04i"%(index)+ '_cyl_' + blossom + "_"
             I_config['room']['radiosity']['type']  = blossom
             I_config['room']['radiosity']['patch' ] = math.radians( 90 )/index  #<! Used also for sample number calculation
