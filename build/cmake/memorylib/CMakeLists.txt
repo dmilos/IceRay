@@ -28,7 +28,7 @@ endforeach(file_item)
 source_group( TREE "${directory_source}" FILES ${SOURCE_CPP} )
 
 
-if ( CMAKE_COMPILER_IS_GNUCC )
+if ( UNIX OR CMAKE_COMPILER_IS_GNUCC )
     set(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} -Wall")
 endif()
 if ( MSVC )

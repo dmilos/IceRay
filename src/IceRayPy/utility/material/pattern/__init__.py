@@ -245,16 +245,33 @@ def Hexagon(
     if( 'blue' in P_config ):
         I_blue = P_config['blue']
 
-    I_pattern = IceRayPy.core.material.pattern.Hexagon( P_dll, 1 )
-
-    result = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
-    point = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
-    switch = IceRayPy.core.material.instruction.label.size.temp._BEGIN
+    result     = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
+    point      = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
+    normal     = IceRayPy.core.material.instruction.label.coord3d.dynamic.NORMAL
+    tempColor  = IceRayPy.core.material.instruction.label.color.temp._BEGIN
     tempCoord  = IceRayPy.core.material.instruction.label.coord3d.temp._BEGIN
+    tempSize   = IceRayPy.core.material.instruction.label.size.temp._BEGIN
+    spotBegin  = IceRayPy.core.material.instruction.label.size.dynamic.SpotBegin
+    spotEnd    = IceRayPy.core.material.instruction.label.size.dynamic.SpotEnd
+    lightThe   = IceRayPy.core.material.instruction.label.light.temp._BEGIN
 
-    temp = IceRayPy.core.material.instruction.label.color.temp._BEGIN
+    switch = tempSize
+
+    I_light = IceRayPy.core.light.Point( P_dll, IceRayPy.core.light.Spot( IceRayPy.type.math.coord.Scalar3D( 0, 0, 5 ) ) )
+    if( 'light' in P_config ):
+        I_light = P_config['light']
+
+    I_barrier = IceRayPy.core.geometry.volumetric.Vacuum( P_dll )
+    if( 'barrier' in P_config ):
+        I_barrier = P_config['barrier']
 
     I_surface = IceRayPy.core.material.pigment.Surface( P_dll )
+
+    I_surface.append( IceRayPy.core.material.instruction.light.Generator( P_dll, I_light, lightThe ) )
+    I_surface.append( IceRayPy.core.material.instruction.light.SwarmA( P_dll, spotEnd, spotBegin, lightThe, point ) )
+    I_surface.append( IceRayPy.core.material.instruction.light.SpotCull( P_dll, point, normal, spotEnd, spotBegin, spotEnd ) )
+    I_surface.append( IceRayPy.core.material.instruction.light.SpotObstruct( P_dll, I_barrier, spotEnd, spotBegin, spotEnd ) )
+    I_pattern = IceRayPy.core.material.pattern.Hexagon( P_dll, 1 )
 
     I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_scale, tempCoord + 0 ) )
     I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_move, tempCoord + 1 ) )
@@ -262,10 +279,11 @@ def Hexagon(
     I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Addition( P_dll, tempCoord + 3, tempCoord+1, tempCoord+2 ) )
 
     I_surface.append( IceRayPy.core.material.instruction.pattern.Size( P_dll, I_pattern, switch, tempCoord + 3 ) )
-    I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_red,   temp + 0 ) )
-    I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_green, temp + 1 ) )
-    I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_blue,  temp + 2 ) )
-    I_surface.append( IceRayPy.core.material.instruction.operation.switch.Color( P_dll, result, switch,  temp + 0 ) )
+    I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_red,   tempColor + 0 ) )
+    I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_green, tempColor + 1 ) )
+    I_surface.append( IceRayPy.core.material.instruction.constant.Color( P_dll, I_blue,  tempColor + 2 ) )
+    I_surface.append( IceRayPy.core.material.instruction.operation.switch.Color( P_dll, tempColor + 3, switch, tempColor + 0 ) )
+    I_surface.append( IceRayPy.core.material.instruction.illumination.Lambert(  P_dll, result, point, normal, spotBegin, spotEnd, tempColor + 3 ) )
 
     return I_surface
 
@@ -294,13 +312,21 @@ def Level(
      ,P_config
     ):
 
-    I_pattern = IceRayPy.core.material.pattern.Level( P_dll )
+    result     = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
+    point      = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
+    normal     = IceRayPy.core.material.instruction.label.coord3d.dynamic.NORMAL
+    tempColor  = IceRayPy.core.material.instruction.label.color.temp._BEGIN
+    tempCoord  = IceRayPy.core.material.instruction.label.coord3d.temp._BEGIN
+    tempSize   = IceRayPy.core.material.instruction.label.size.temp._BEGIN
+    spotBegin  = IceRayPy.core.material.instruction.label.size.dynamic.SpotBegin
+    spotEnd    = IceRayPy.core.material.instruction.label.size.dynamic.SpotEnd
+    lightThe   = IceRayPy.core.material.instruction.label.light.temp._BEGIN
 
-    result = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
-    point = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
     value = IceRayPy.core.material.instruction.label.scalar.temp._BEGIN
 
     temp = IceRayPy.core.material.instruction.label.color.temp._BEGIN
+
+    I_pattern = IceRayPy.core.material.pattern.Level( P_dll )
 
     I_surface = IceRayPy.core.material.pigment.Surface( P_dll )
     I_surface.append( IceRayPy.core.material.instruction.pattern.Scalar( P_dll, I_pattern, value, point ) )
@@ -315,14 +341,15 @@ def RgbCube(
      ,P_hi = None
     ):
 
-    I_pattern = IceRayPy.core.material.pattern.Level( P_dll )
-
-    result = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
-    point = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
-    value = IceRayPy.core.material.instruction.label.scalar.temp._BEGIN
-
+    result     = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
+    point      = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
+    normal     = IceRayPy.core.material.instruction.label.coord3d.dynamic.NORMAL
     tempColor  = IceRayPy.core.material.instruction.label.color.temp._BEGIN
     tempCoord  = IceRayPy.core.material.instruction.label.coord3d.temp._BEGIN
+    tempSize   = IceRayPy.core.material.instruction.label.size.temp._BEGIN
+    spotBegin  = IceRayPy.core.material.instruction.label.size.dynamic.SpotBegin
+    spotEnd    = IceRayPy.core.material.instruction.label.size.dynamic.SpotEnd
+    lightThe   = IceRayPy.core.material.instruction.label.light.temp._BEGIN
 
 
     I_lo = IceRayPy.type.math.coord.Scalar3D( -1.0, -1.0, -1.0 )
@@ -337,16 +364,33 @@ def RgbCube(
     if(  None != P_hi ):
         I_hi = P_hi
 
+    I_light = IceRayPy.core.light.Point( P_dll, IceRayPy.core.light.Spot( IceRayPy.type.math.coord.Scalar3D( 0, 0, 5 ) ) )
+    if( 'light' in P_config ):
+        I_light = P_config['light']
+
+    I_barrier = IceRayPy.core.geometry.volumetric.Vacuum( P_dll )
+    if( 'barrier' in P_config ):
+        I_barrier = P_config['barrier']
+
     I_scale = IceRayPy.type.math.coord.Scalar3D(        1/(I_hi[0]-I_lo[0]),        1/(I_hi[1]-I_lo[1]),        1/(I_hi[2]-I_lo[2] ) )
     I_move  = IceRayPy.type.math.coord.Scalar3D( -I_lo[0]/(I_hi[0]-I_lo[0]), -I_lo[1]/(I_hi[1]-I_lo[1]), -I_lo[2]/(I_hi[2]-I_lo[2] ) )
 
     I_surface = IceRayPy.core.material.pigment.Surface( P_dll )
+
+    I_surface.append( IceRayPy.core.material.instruction.light.Generator( P_dll, I_light, lightThe ) )
+    I_surface.append( IceRayPy.core.material.instruction.light.SwarmA( P_dll, spotEnd, spotBegin, lightThe, point ) )
+    I_surface.append( IceRayPy.core.material.instruction.light.SpotCull( P_dll, point, normal, spotEnd, spotBegin, spotEnd ) )
+    I_surface.append( IceRayPy.core.material.instruction.light.SpotObstruct( P_dll, I_barrier, spotEnd, spotBegin, spotEnd ) )
+
     I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_scale, tempCoord + 1 ) )
     I_surface.append( IceRayPy.core.material.instruction.constant.Coord3D( P_dll, I_move,  tempCoord + 0 ) )
     I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Multiply( P_dll, tempCoord + 2, tempCoord + 1, point ) )
-    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Addition( P_dll, tempCoord + 2, tempCoord + 2, tempCoord + 0 ) )
+    I_surface.append( IceRayPy.core.material.instruction.operation.coord3d.Addition( P_dll, tempCoord + 3, tempCoord + 2, tempCoord + 0 ) )
 
-    I_surface.append( IceRayPy.core.material.instruction.convert.Coord3D2Color( P_dll, result, tempCoord + 2 ) )
+    I_surface.append( IceRayPy.core.material.instruction.convert.Coord3D2Color( P_dll, tempColor, tempCoord + 3 ) )
+
+    I_surface.append( IceRayPy.core.material.instruction.illumination.Lambert(  P_dll, result, point, normal, spotBegin, spotEnd, tempColor ) )
+
 
     return I_surface
 
@@ -373,11 +417,15 @@ def Gradient(
     if( None != P_top ):
         I_gradient.top( P_top )
 
-    result = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
-    point  = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
-    value  = IceRayPy.core.material.instruction.label.scalar.temp._BEGIN
-
-    temp = IceRayPy.core.material.instruction.label.color.temp._BEGIN
+    result     = IceRayPy.core.material.instruction.label.color.dynamic.RESULT
+    point      = IceRayPy.core.material.instruction.label.coord3d.dynamic.POINT
+    normal     = IceRayPy.core.material.instruction.label.coord3d.dynamic.NORMAL
+    tempColor  = IceRayPy.core.material.instruction.label.color.temp._BEGIN
+    tempCoord  = IceRayPy.core.material.instruction.label.coord3d.temp._BEGIN
+    tempSize   = IceRayPy.core.material.instruction.label.size.temp._BEGIN
+    spotBegin  = IceRayPy.core.material.instruction.label.size.dynamic.SpotBegin
+    spotEnd    = IceRayPy.core.material.instruction.label.size.dynamic.SpotEnd
+    lightThe   = IceRayPy.core.material.instruction.label.light.temp._BEGIN
 
     I_surface = IceRayPy.core.material.pigment.Surface( P_dll )
     I_surface.append( IceRayPy.core.material.instruction.pattern.Color( P_dll, I_gradient, result, point ) )

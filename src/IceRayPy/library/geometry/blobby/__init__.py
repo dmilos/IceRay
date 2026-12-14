@@ -369,7 +369,7 @@ def CrossTwo( P_dll, P_config = None ):
 
     I_influence = 320.0/360.0
     I_move = 0.5
-    I_core = 105.0/360.0 
+    I_core = 105.0/360.0
     I_size = 1.0
 
     if( None != P_config ):
@@ -458,9 +458,47 @@ def CrossThree( P_dll, P_config = None ):
     x.rotateY( math.pi/2 )
     x.move( Coord3D( 0, +I_move, -I_move )  )
     result.push( x )
-    
+
     return result
 
+def Droplet( P_dll, P_config = None ):
+    result = IceRayPy.core.geometry.blobby.System( P_dll )
+
+    I_core = 20/360.0
+    I_move = 0.75
+    I_influence = 1.11111111 
+
+    I_level  = 1-(math.sqrt(5)-1)/2
+
+
+    if( None != P_config ):
+        if( 'move' in P_config ):
+            I_move = P_config['move']
+        if( 'radius' in P_config ):
+            I_core = P_config['radius']
+        if( 'core' in P_config ):
+            I_core = P_config['core']
+        if( 'level' in P_config ):
+            I_level = P_config['level']
+        if( 'influence' in P_config ):
+            I_influence = P_config['influence']
+
+    s = IceRayPy.core.geometry.blobby.element.Sphere( P_dll )
+    s.center( Coord3D( 0.0, 0.0, I_move ) )
+    s.radius( I_core )
+    s.influence( I_influence )
+    result.push( s )
+
+    w = IceRayPy.core.geometry.blobby.element.WatterZ( P_dll )
+    w.level( I_level )
+
+    z = IceRayPy.core.geometry.blobby.element.Affine( P_dll )
+    z.child( w );
+    z.scaleV( Coord3D( 1, 1, 2.0 )  )
+    z.move( Coord3D( 0,0, -1 )  )
+    result.push( z )
+
+    return result
 
 
 #print( '</' + __name__ + ' name=\'' +   __file__ + '>' )

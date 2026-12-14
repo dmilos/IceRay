@@ -70,7 +70,7 @@ set_property( TARGET ${COMPONENT_NAME_BARE} PROPERTY CXX_VISIBILITY_PRESET hidde
 set_property( TARGET ${COMPONENT_NAME_BARE} PROPERTY OUTPUT_NAME "${COMPONENT_NAME_OUTPUT}" )
 
 
-if( UNIX )
+if( UNIX OR CMAKE_COMPILER_IS_GNUCC)
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -frtti )
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -fexceptions )
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -Wno-unused-local-typedefs )

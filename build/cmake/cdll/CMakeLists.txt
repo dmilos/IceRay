@@ -70,7 +70,7 @@ set_property( TARGET ${COMPONENT_NAME_BARE} PROPERTY POSITION_INDEPENDENT_CODE O
 set_property( TARGET ${COMPONENT_NAME_BARE} PROPERTY OUTPUT_NAME "${COMPONENT_NAME_OUTPUT}" )
 set_target_properties(${COMPONENT_NAME_BARE} PROPERTIES VERSION ${COMPONENT_VERSION__FINAL} )
 
-if( UNIX )
+if( UNIX OR CMAKE_COMPILER_IS_GNUCC )
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -frtti )
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -fexceptions )
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -Wno-unused-local-typedefs )
@@ -92,7 +92,6 @@ if( UNIX )
 endif()
 
 if( MSVC )
-
     if( CMAKE_CXX_COMPILER_ID MATCHES "MSVC" )
         if( ICERAY_WINDOWS_USE_GDI )
             target_compile_definitions(  ${COMPONENT_NAME_BARE}  PRIVATE ICERAY_WINDOWS_USE_GDI=1 )

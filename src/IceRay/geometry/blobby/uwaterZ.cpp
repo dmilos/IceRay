@@ -8,7 +8,7 @@ using namespace GS_DDMRM::S_IceRay::S_geometry::S_blobby;
 
 struct GC_uwaterZ ::C_intersect
  {
-  enum Ee_hit{ En_undefined = 1, En_enter = 2, En_exit = 3, En_miss = 4, En_2far, En_behind };
+  enum class Ee_hit{ En_undefined = 1, En_enter = 2, En_exit = 3, En_miss = 4, En_2far, En_behind };
   Ee_hit M_hit;
  };
 
@@ -35,7 +35,8 @@ void
 GC_uwaterZ ::Fv_reset( T_state &P_intersect )const
  {
   C_intersect &I_intersect = P_intersect.F_content<C_intersect>();
-  I_intersect.M_hit = C_intersect::En_undefined;
+  I_intersect.M_hit = C_intersect::Ee_hit::En_undefined;
+
   return;
  }
 
@@ -61,6 +62,8 @@ bool GC_uwaterZ ::Fv_intersect
 
   if( false == ::math::geometry::interval::intersect( intersect, F_box(), {P_ray.M_origin, P_ray.M_direction}, Is_epsilon ) )
    {
+    I_intersect.M_hit = C_intersect::Ee_hit::En_miss;
+
     return false;
    }
 
@@ -69,31 +72,32 @@ bool GC_uwaterZ ::Fv_intersect
 
   if( P_lambda < I_lambda1 )
    {
-    I_intersect.M_hit = C_intersect::En_2far;
+    I_intersect.M_hit  = C_intersect::Ee_hit::En_2far;
     return false;
    }
 
   if( Is_epsilon < I_lambda1 )
    {
     P_lambda = I_lambda1;
-    I_intersect.M_hit = C_intersect::En_enter;
+    I_intersect.M_hit = C_intersect::Ee_hit::En_enter;
     return true;
    }
 
   if( P_lambda < I_lambda2 )
    {
-    I_intersect.M_hit = C_intersect::En_2far;
+    I_intersect.M_hit = C_intersect::Ee_hit::En_2far;
+
     return false;
    }
 
   if( Is_epsilon < I_lambda2 )
    {
     P_lambda = I_lambda2;
-    I_intersect.M_hit = C_intersect::En_exit;
+    I_intersect.M_hit = C_intersect::Ee_hit::En_exit;
     return true;
    }
 
-  I_intersect.M_hit = C_intersect::En_behind;
+  I_intersect.M_hit = C_intersect::Ee_hit::En_behind;
   return false;
  }
 
@@ -142,9 +146,9 @@ bool GC_uwaterZ ::Fv_coefficient
 
   switch( I_intersect.M_hit )
    {
-    case( C_intersect::En_2far      ): T_coefficient::Fs_reset( P_coefficient ); return true;
-    case( C_intersect::En_miss      ): T_coefficient::Fs_reset( P_coefficient ); return true;
-    case( C_intersect::En_behind    ): T_coefficient::Fs_reset( P_coefficient ); return true;
+    case( C_intersect::Ee_hit::En_2far      ): T_coefficient::Fs_reset( P_coefficient ); return true;
+    case( C_intersect::Ee_hit::En_miss      ): T_coefficient::Fs_reset( P_coefficient ); return true;
+    case( C_intersect::Ee_hit::En_behind    ): T_coefficient::Fs_reset( P_coefficient ); return true;
     default: ; // !< continue;
    }
 
@@ -152,8 +156,8 @@ bool GC_uwaterZ ::Fv_coefficient
   T_coord I_origin    = P_ray.M_origin;
 
   I_direction[ 0 ] = T_scalar( 0 );
-  I_origin[ 0 ]    = T_scalar( 0 );
   I_direction[ 1 ] = T_scalar( 0 );
+  I_origin[ 0 ]    = T_scalar( 0 );
   I_origin[ 1 ]    = T_scalar( 0 );
 
   T_scalar a = ::math::linear::vector::dot( I_direction, I_direction );
@@ -177,9 +181,9 @@ bool GC_uwaterZ ::Fv_coefficient
   switch( I_intersect.M_hit )
    {
     default:
-    case( C_intersect::En_undefined ): break;  // !< notnig
-    case( C_intersect::En_enter     ): break;  // !< notnig
-    case( C_intersect::En_exit ) :  T_coefficient::Fs_invert( P_coefficient );  break;
+    case( C_intersect::Ee_hit::En_undefined ): break;  // !< notnig
+    case( C_intersect::Ee_hit::En_enter     ): break;  // !< notnig
+    case( C_intersect::Ee_hit::En_exit      ):  T_coefficient::Fs_invert( P_coefficient );  break;
    }
 
   return true;

@@ -45,6 +45,7 @@ GC_ucylinderZ::Fv_reset( T_state &P_intersect )const
   I_intersect.M_side = C_intersect::Ee_side::En_undefined;
   I_intersect.M_min  = C_intersect::Ee_side::En_undefined;
   I_intersect.M_max = C_intersect::Ee_side::En_undefined;
+
   return;
  }
 
@@ -225,7 +226,7 @@ GC_ucylinderZ::Fv_normal   ( T_coord &P_normal, T_coord const& P_point, T_state 
    }
 
   I_distance2 *= T_scalar( 4 ) *  M2_c1;
-  ::math::linear::vector::scale( P_normal,I_distance2, I_point );
+  ::math::linear::vector::scale( P_normal, I_distance2, I_point );
  }
 
 bool GC_ucylinderZ::Fv_coefficient
@@ -254,14 +255,14 @@ bool GC_ucylinderZ::Fv_coefficient
   I_origin[  T_coord().size() - 1 ] = T_scalar( 0 );
 
   T_scalar a = ::math::linear::vector::dot( I_direction, I_direction );
-  T_scalar b = 2*::math::linear::vector::dot( I_direction, I_origin );
+  T_scalar b = 2 * ::math::linear::vector::dot( I_direction, I_origin );
   T_scalar c = ::math::linear::vector::dot( I_origin, I_origin ) - 1;
 
-  //M2_c1*( a*t*t + b*t+ c ) * ( a*t*t + b*t+ c)
+  //M2_c1*( a*t*t + b*t + c ) * ( a*t*t + b*t + c )
 
   P_coefficient[ 4 ] = M2_c1 * a * a;
   P_coefficient[ 3 ] = M2_c1 * T_scalar(2) * b * a;
-  P_coefficient[ 2 ] = M2_c1 * ( b * b  +  T_scalar(2) *a* c );
+  P_coefficient[ 2 ] = M2_c1 * ( b * b  +  T_scalar(2) * a * c );
   P_coefficient[ 1 ] = M2_c1 * 2 * b * c;
   P_coefficient[ 0 ] = M2_c1 * c * c;
 

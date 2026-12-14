@@ -98,5 +98,6 @@ list = {
      'L-B-T-A-us'    : IceRayPy.library.geometry.blobby.AffineUSphere,
      'L-B-T-A-two'   : IceRayPy.library.geometry.blobby.AffineTwo,
      'L-B-T-A-cross-D'   : IceRayPy.library.geometry.blobby.CrossTwo,
-     'L-B-T-A-cross-T'   : IceRayPy.library.geometry.blobby.CrossThree
+     'L-B-T-A-cross-T'   : IceRayPy.library.geometry.blobby.CrossThree,
+     'L-B-T-A-droplet'   : IceRayPy.library.geometry.blobby.Droplet
     }

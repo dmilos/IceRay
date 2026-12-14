@@ -21,8 +21,6 @@ endforeach()
 
 #add_subdirectory(sizeof)
 
-message( "_main::SOLUTION_ROOTDIR: " ${SOLUTION_ROOTDIR} )
-
 
 if(MSVC)
     configure_file( "env-set.bat.config"    "${SOLUTION_INSTALLDIR_SCRIPTDIR_FULL}/env-set.bat"   )
@@ -46,9 +44,10 @@ add_compile_options(
         -Wself-assign     #!< enable if you want to develop
         -Wunused-but-set-variable 
         -Wself-assign-field
+        -Wmaybe-uninitialized
         -Wswitch-bool
     >
     $<$<CXX_COMPILER_ID:MSVC>:/wd4101>
 )
 
-#include( "./epilog.cmake" )
+include( "./epilog.cmake" )

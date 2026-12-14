@@ -77,26 +77,20 @@ class UCylinderZ:
         self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_UCylinderZ_Top( self.m_cargo['this'], Scalar( P_core ) )
 
 class WatterZ:
-    def __init__( self, P_dll, P_center = None , P_radius = None ):
+    def __init__( self, P_dll, P_level = None ):
         self.m_cargo = {}
         self.m_cargo['dll'] = P_dll
-        self.m_cargo['this'] = self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_Cylinder0()
+        self.m_cargo['this'] = self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_UWaterZ0()
 
-        # TODOif None != P_center:
-        # TODO    self.m_cargo['dll'].IceRayC_Geometry_Cylinder_Center()
-        # TODO
-        # TODOif None != P_radius:
-        # TODO    self.m_cargo['this'] = IceRayC_Geometry_Cylinder_Radius( P_radius )
+        # TODOif None != P_level:
+        # TODO    self.m_cargo['this'] = IceRayC_Geometry_Blobby_Element_UWaterZ1( P_level )
         # TODO    return
 
     def __del__( self ):
         self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_Release( self.m_cargo['this'] )
 
-    def bottom( self, P_bottom ):
-        self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_Cylinder_Bottom( self.m_cargo['this'], P_bottom )
-
     def level( self, P_level ):
-        self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_Cylinder_Core( self.m_cargo['this'], Scalar( ( P_level ) ) )
+        self.m_cargo['dll'].IceRayC_Geometry_Blobby_Element_UWaterZ_Level( self.m_cargo['this'], Scalar( ( P_level ) ) )
 
 class Vacuum:
     def __init__( self, P_dll, P_center = None , P_radius = None ):

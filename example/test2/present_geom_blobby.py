@@ -115,18 +115,19 @@ I_config['camera'][ 'sample' ] = 1
 I_config['camera']['height']   = 0.75
 
 geometry_list = [
-     'L-B-solo-f',
-     'L-B-solo-u',
-     'L-B-pair',
-     'L-B-triangle',
-     'L-B-tetra',
-     'L-B-cube',
-     'L-B-hex',
-     'L-B-cylinder',
-     'L-B-T-A-cross-D',
-     'L-B-T-A-cross-T',
-     'L-B-T-A-us',
-     'L-B-T-A-two',
+     #'L-B-solo-f',
+     #'L-B-solo-u',
+     #'L-B-pair',
+     #'L-B-triangle',
+     #'L-B-tetra',
+     #'L-B-cube',
+     #'L-B-hex',
+     #'L-B-cylinder',
+     #'L-B-T-A-cross-D',
+     #'L-B-T-A-cross-T',
+     #'L-B-T-A-us',
+     #'L-B-T-A-two',
+     'L-B-T-A-droplet',
    ]
 
 I_config['pigment']['albedo']        = IceRayPy.type.color.RGB( 0.5, 0.5, 0.5 )

@@ -44,12 +44,12 @@ set_property( TARGET ${COMPONENT_NAME_BARE} PROPERTY POSITION_INDEPENDENT_CODE O
 set_property( TARGET ${COMPONENT_NAME_BARE} PROPERTY OUTPUT_NAME "${COMPONENT_NAME_OUTPUT}" )
 set_target_properties(${COMPONENT_NAME_BARE} PROPERTIES VERSION ${COMPONENT_VERSION__FINAL} )
 
-if( UNIX )
+if( UNIX OR CMAKE_COMPILER_IS_GNUCC )
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -frtti )
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -fexceptions )
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -Wno-unused-local-typedefs )
     target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -Wno-unused-variable )
-    #target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -Wmaybe-uninitialized )
+    target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -Wmaybe-uninitialized )
 
     if( ICERAY_SWITCH_DEBUG )
         #target_compile_options( ${COMPONENT_NAME_BARE} PRIVATE -fsanitize=address )

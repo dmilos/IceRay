@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "./split.hpp"
 
 namespace GS_DDMRM

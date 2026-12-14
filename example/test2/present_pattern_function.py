@@ -60,12 +60,12 @@ I_picture['window']['B']['x'] = I_picture['width']
 I_picture['window']['B']['y'] = I_picture['height']
 
 I_scene = {}
-I_scene['room']       = 'C-close'  
+I_scene['room']       = 'C-close'
 I_scene['camera']     = 'F-persp'
 I_scene['geometry']   = 'vacuum'
 I_scene['medium']     = 'trans'
 I_scene['pigment']    = 'I-ALP'
-I_scene['light']      = 'chand-nine'# 'point' 
+I_scene['light']      = 'chand-nine'# 'point'
 I_scene['decoration'] = 'vacuum' #'plate'
 
 
@@ -128,6 +128,7 @@ pigment_list =[
        'P-hexagon'    ,
        'P-onion'      ,
        'P-level'      ,
+       'P-RgbCube'      ,
        'T-C-refract-Air'
 ]
 I_config['pigment']['scale']  = IceRayPy.type.math.coord.Scalar3D( 11, 11, 11 )
@@ -156,6 +157,7 @@ def prepare_readme():
         'C-close_F-persp_'+I_object+'_trans_P-expression_' + I_chandelier+'_0120' :  'material_pattern_function_expression'  ,
         'C-close_F-persp_'+I_object+'_trans_P-hexagon_'    + I_chandelier+'_0120' :  'material_pattern_function_hexagon'   ,
         'C-close_F-persp_'+I_object+'_trans_P-onion_'      + I_chandelier+'_0120' :  'material_pattern_function_onion'
+        'C-close_F-persp_'+I_object+'_trans_P-RgbCube_'    + I_chandelier+'_0120' :  'material_pattern_function_rgb'
     }
 
     I_ext = I_picture['extension']
